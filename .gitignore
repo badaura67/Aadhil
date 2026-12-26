@@ -1,0 +1,22 @@
+# Secrets & local environment
+.env
+.env.local
+.env.*.local
+
+# Node / HyperFrames
+node_modules/
+.hyperframes/
+compositions/generated/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Temporary & generated artifacts
+output/
+*.tmp
+*.log
+.DS_Store

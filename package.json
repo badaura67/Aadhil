@@ -1,0 +1,23 @@
+{
+  "name": "bloxtown-video-studio",
+  "version": "2.0.0",
+  "description": "Automated Roblox BloxTown short-form video pipeline using OpenAI Whisper and HyperFrames.",
+  "main": "pipeline/run_pipeline.py",
+  "scripts": {
+    "pipeline": "python3 -m pipeline.run_pipeline",
+    "test:sample": "python3 -m pipeline.run_pipeline --input assets/sample_bloxtown_raw.mp4 --output output/bloxtown_hyperframes.mp4",
+    "test:unit": "python3 -m unittest discover -s tests -v",
+    "hf:lint": "hyperframes lint compositions/generated",
+    "hf:preview": "hyperframes preview compositions/generated",
+    "hf:render": "hyperframes render compositions/generated --output output/bloxtown_hyperframes.mp4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/badaura67/Aadhil.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "hyperframes": "^0.10.74"
+  }
+}
