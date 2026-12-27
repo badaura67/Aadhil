@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <title>THE LAST PLAYER ONLINE — Roblox Horror Story</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "AntonLocal";
+        src: url("assets/Anton-Regular.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: block;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #020306;
+        font-family: "Liberation Sans", "DejaVu Sans", system-ui, sans-serif;
+        color: #f4f6fb;
+      }
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #020306;
+      }
+
+      /* ── Base camera & shot stack ─────────────────────────────────── */
+      #stage {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: #020306;
+      }
+      .shot-layer {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        overflow: hidden;
+        will-change: opacity, transform;
+      }
+      .shot-black {
+        background: #000000;
+      }
+      .shot-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transform-origin: center center;
+        will-change: transform, filter;
+      }
+      .shot-morning .shot-img {
+        filter: saturate(1.06) brightness(1.03);
+      }
+
+      /* ── Atmospheric overlays ─────────────────────────────────────── */
+      #fog-layer {
+        position: absolute;
+        inset: -40px;
+        pointer-events: none;
+        opacity: 0.28;
+        background:
+          radial-gradient(ellipse 65% 42% at 22% 76%, rgba(165, 200, 225, 0.30), transparent 72%),
+          radial-gradient(ellipse 58% 36% at 78% 68%, rgba(130, 175, 205, 0.24), transparent 70%);
+      }
+      #scanlines {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.14;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.32) 0px,
+          rgba(0, 0, 0, 0.32) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      }
+      #flicker-layer {
+        position: absolute;
+        inset: 0;
+        background: #020508;
+        opacity: 0;
+        pointer-events: none;
+      }
+      #flash-red {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at center, rgba(255, 35, 50, 0.55), rgba(140, 0, 15, 0.85));
+        opacity: 0;
+        pointer-events: none;
+      }
+      #flash-white {
+        position: absolute;
+        inset: 0;
+        background: #ffffff;
+        opacity: 0;
+        pointer-events: none;
+      }
+      #glitch-bars {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        overflow: hidden;
+      }
+      .gbar {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        mix-blend-mode: screen;
+      }
+      #vignette-dark {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, 0.72) 100%);
+      }
+      #vignette-red {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(ellipse at center, transparent 42%, rgba(190, 12, 24, 0.68) 100%);
+      }
+      /* Cinematic subtle letterbox bars */
+      .letterbox {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 36px;
+        background: #000000;
+        z-index: 40;
+      }
+      #lb-top { top: 0; }
+      #lb-bot { bottom: 0; }
+
+      /* ── Top-left timestamp HUD ───────────────────────────────────── */
+      #hud-time {
+        position: absolute;
+        top: 50px;
+        left: 26px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 6px 14px;
+        background: rgba(8, 12, 20, 0.72);
+        border: 1px solid rgba(160, 200, 235, 0.25);
+        border-radius: 6px;
+        font-family: "Liberation Mono", "DejaVu Sans Mono", monospace;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        color: #cfe6ff;
+        opacity: 0;
+        z-index: 25;
+      }
+      #hud-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ff3b47;
+        box-shadow: 0 0 10px rgba(255, 59, 71, 0.9);
+      }
+
+      /* ── Roblox-style Chat UI (top-left below timestamp) ──────────── */
+      #roblox-chat {
+        position: absolute;
+        top: 94px;
+        left: 26px;
+        width: 390px;
+        background: rgba(15, 18, 24, 0.76);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 8px;
+        overflow: hidden;
+        opacity: 0;
+        z-index: 28;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      }
+      .rchat-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 12px;
+        background: rgba(255, 255, 255, 0.08);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: #d6dde8;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .rchat-body {
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .chat-line {
+        font-size: 15px;
+        line-height: 1.35;
+        opacity: 0;
+        transform: translateX(-10px);
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      }
+      .chat-sender-creep { color: #ff6e7a; font-weight: 700; }
+      .chat-sender-alex { color: #67c4ff; font-weight: 700; }
+      .chat-sender-danger { color: #ff2e43; font-weight: 800; }
+      .chat-msg-danger {
+        color: #ff4558;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-shadow: 0 0 10px rgba(255, 40, 60, 0.7);
+      }
+
+      /* ── Final center-lower twist chat popup ──────────────────────── */
+      #final-chat-banner {
+        position: absolute;
+        left: 50%;
+        bottom: 162px;
+        transform: translateX(-50%) scale(0.92);
+        background: rgba(14, 4, 8, 0.88);
+        border: 2px solid #ff2e43;
+        border-radius: 10px;
+        padding: 14px 28px;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        color: #ffffff;
+        box-shadow: 0 0 36px rgba(255, 30, 50, 0.55);
+        opacity: 0;
+        z-index: 32;
+        white-space: nowrap;
+      }
+      #final-chat-banner .fc-user {
+        color: #ff3e52;
+        margin-right: 10px;
+      }
+
+      /* ── Incoming / Active Phone Call UI (right side) ─────────────── */
+      #phone-ui {
+        position: absolute;
+        top: 120px;
+        right: 48px;
+        width: 268px;
+        padding: 20px 18px 22px;
+        background: linear-gradient(180deg, rgba(16, 22, 32, 0.94), rgba(8, 10, 16, 0.96));
+        border: 2px solid rgba(110, 220, 185, 0.38);
+        border-radius: 26px;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72), 0 0 28px rgba(0, 200, 150, 0.22);
+        text-align: center;
+        opacity: 0;
+        z-index: 29;
+      }
+      .phone-notch {
+        width: 72px;
+        height: 6px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.2);
+        margin: 0 auto 18px;
+      }
+      .phone-avatar {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        margin: 0 auto 12px;
+        background: radial-gradient(circle, #381822, #12060a);
+        border: 2px solid #ff3e52;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        font-weight: 900;
+        color: #ff4e60;
+        box-shadow: 0 0 22px rgba(255, 45, 65, 0.45);
+      }
+      .phone-status {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        color: #8ee8ca;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+      }
+      .phone-name {
+        font-size: 20px;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 4px;
+      }
+      .phone-num {
+        font-family: "Liberation Mono", monospace;
+        font-size: 12px;
+        color: #93a3b8;
+        margin-bottom: 18px;
+      }
+      .phone-wave {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        height: 28px;
+        margin-bottom: 16px;
+      }
+      .pbar {
+        width: 4px;
+        height: 10px;
+        border-radius: 4px;
+        background: #ff4458;
+      }
+      .phone-btns {
+        display: flex;
+        justify-content: space-around;
+        padding: 0 18px;
+      }
+      .pbtn {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 900;
+        color: #fff;
+      }
+      .pbtn-red { background: #e62e42; }
+      .pbtn-green { background: #1cb869; }
+
+      /* ── CRT Perspective Terminal Screen Overlay (Scene 3) ────────── */
+      #crt-screen {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 320px;
+        height: 280px;
+        transform-origin: 0 0;
+        transform: matrix3d(1.24981399,0.19475446,0.00000000,0.00048828,0.00000000,1.00680272,0.00000000,0.00000000,0.00000000,0.00000000,1.00000000,0.00000000,417.14285714,173.33333333,0.00000000,1.00000000);
+        padding: 28px 22px;
+        font-family: "Liberation Mono", "DejaVu Sans Mono", monospace;
+        color: #5effa8;
+        text-shadow: 0 0 10px rgba(70, 255, 160, 0.78);
+        opacity: 0;
+        z-index: 24;
+        background: radial-gradient(ellipse at center, rgba(16, 48, 36, 0.36), rgba(4, 16, 12, 0.62));
+        border-radius: 16px;
+      }
+      .crt-hdr {
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        color: #8fffc8;
+        opacity: 0.85;
+        margin-bottom: 8px;
+      }
+      .crt-sep {
+        height: 1px;
+        background: rgba(94, 255, 168, 0.45);
+        margin-bottom: 20px;
+      }
+      .crt-line {
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 1.75;
+        opacity: 0;
+      }
+      .crt-danger {
+        color: #ff3b4f;
+        font-size: 24px;
+        margin-top: 12px;
+        text-shadow: 0 0 14px rgba(255, 45, 70, 0.92);
+      }
+      .crt-cursor {
+        display: inline-block;
+        width: 10px;
+        height: 18px;
+        background: #5effa8;
+        vertical-align: middle;
+        margin-left: 6px;
+      }
+
+      /* ── Roblox Player List UI (Scene 5 Twist, top-right) ─────────── */
+      #player-list {
+        position: absolute;
+        top: 52px;
+        right: 32px;
+        width: 266px;
+        background: rgba(16, 19, 25, 0.86);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 8px;
+        overflow: hidden;
+        opacity: 0;
+        z-index: 30;
+        box-shadow: 0 16px 42px rgba(0, 0, 0, 0.65);
+      }
+      .pl-header {
+        display: flex;
+        justify-content: space-between;
+        padding: 9px 14px;
+        background: rgba(255, 255, 255, 0.09);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: #e6ecf5;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .pl-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px;
+        font-size: 17px;
+        font-weight: 700;
+        color: #f4f7fb;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .pl-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .pl-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #2bd965;
+        box-shadow: 0 0 8px rgba(43, 217, 101, 0.8);
+      }
+      #pl-row-2 {
+        opacity: 0;
+        background: rgba(180, 16, 32, 0.25);
+        color: #ffccd2;
+      }
+      #pl-row-2 .pl-dot {
+        background: #ff2e43;
+        box-shadow: 0 0 12px rgba(255, 46, 67, 1);
+      }
+      .pl-badge {
+        font-family: "Liberation Mono", monospace;
+        font-size: 11px;
+        padding: 2px 7px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #c2d0e2;
+      }
+      .pl-badge-red {
+        background: rgba(255, 38, 58, 0.35);
+        color: #ff99a4;
+      }
+
+      /* ── Cold Open Title Card ─────────────────────────────────────── */
+      #title-card {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        opacity: 0;
+        z-index: 33;
+        background: radial-gradient(ellipse at center, rgba(2, 6, 12, 0.36), rgba(0, 0, 0, 0.65));
+      }
+      .tc-kicker {
+        font-family: "Liberation Mono", monospace;
+        font-size: 15px;
+        letter-spacing: 0.38em;
+        color: #88b8d8;
+        margin-bottom: 14px;
+        text-transform: uppercase;
+      }
+      .tc-main {
+        font-family: "AntonLocal", "Liberation Sans", sans-serif;
+        font-size: 76px;
+        letter-spacing: 0.06em;
+        line-height: 1.02;
+        color: #ffffff;
+        text-shadow:
+          -3px 0 0 rgba(0, 220, 255, 0.55),
+          3px 0 0 rgba(255, 38, 65, 0.55),
+          0 12px 40px rgba(0, 0, 0, 0.9);
+      }
+      .tc-sub {
+        margin-top: 16px;
+        font-size: 16px;
+        letter-spacing: 0.30em;
+        color: #d6e2ef;
+        text-transform: uppercase;
+        opacity: 0.85;
+      }
+
+      /* ── Chapter Title Cards (Scene 1–5) ──────────────────────────── */
+      .chapter-card {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.48);
+        opacity: 0;
+        z-index: 31;
+      }
+      .chap-kicker {
+        font-family: "Liberation Mono", monospace;
+        font-size: 15px;
+        letter-spacing: 0.36em;
+        color: #ff4e60;
+        margin-bottom: 10px;
+      }
+      .chap-title {
+        font-family: "AntonLocal", "Liberation Sans", sans-serif;
+        font-size: 56px;
+        letter-spacing: 0.08em;
+        color: #ffffff;
+        text-shadow: 0 8px 32px rgba(0, 0, 0, 0.95);
+      }
+      .chap-line {
+        width: 140px;
+        height: 2px;
+        margin-top: 14px;
+        background: linear-gradient(90deg, transparent, #ff3e52, transparent);
+      }
+
+      /* ── Subtitles Bar (bottom safe zone above letterbox) ─────────── */
+      #sub-layer {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 52px;
+        display: flex;
+        justify-content: center;
+        pointer-events: none;
+        z-index: 35;
+      }
+      .sub-box {
+        position: absolute;
+        bottom: 0;
+        max-width: 1020px;
+        padding: 10px 22px;
+        background: rgba(6, 9, 14, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 8px;
+        text-align: center;
+        font-size: 23px;
+        line-height: 1.35;
+        opacity: 0;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      }
+      .sub-tag {
+        display: inline-block;
+        font-family: "Liberation Mono", monospace;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        padding: 2px 9px;
+        border-radius: 4px;
+        margin-right: 11px;
+        vertical-align: middle;
+      }
+      .spk-alex { background: rgba(60, 165, 255, 0.25); color: #7ed0ff; border: 1px solid rgba(100, 190, 255, 0.45); }
+      .spk-caller { background: rgba(255, 160, 50, 0.24); color: #ffc16b; border: 1px solid rgba(255, 175, 70, 0.45); }
+      .spk-clone { background: rgba(0, 220, 235, 0.22); color: #7ff8ff; border: 1px solid rgba(70, 240, 250, 0.45); }
+      .spk-entity { background: rgba(255, 42, 65, 0.30); color: #ff7e8b; border: 1px solid rgba(255, 55, 78, 0.6); }
+      .sub-text { color: #f4f7fb; font-weight: 600; }
+      .spk-entity-text { color: #ff4a5c; font-weight: 800; letter-spacing: 0.04em; }
+      .spk-clone-text { color: #b8f9ff; font-weight: 700; }
+      .spk-caller-text { color: #ffe2b3; font-weight: 700; }
+
+      /* ── End Card (TO BE CONTINUED...) ────────────────────────────── */
+      #end-card {
+        position: absolute;
+        inset: 0;
+        background: #000000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        z-index: 38;
+      }
+      .ec-title {
+        font-family: "AntonLocal", "Liberation Sans", sans-serif;
+        font-size: 68px;
+        letter-spacing: 0.14em;
+        color: #f8f9fc;
+        text-shadow:
+          -2px 0 0 rgba(0, 220, 255, 0.45),
+          2px 0 0 rgba(255, 38, 65, 0.55);
+      }
+      .ec-sub {
+        margin-top: 22px;
+        font-family: "Liberation Mono", monospace;
+        font-size: 16px;
+        letter-spacing: 0.34em;
+        color: #ff4b5e;
+        text-transform: uppercase;
+      }
+      .ec-line {
+        width: 220px;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #ff2e43, transparent);
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="287.216"
+      data-width="1280"
+      data-height="720"
+    >
+      <audio
+        id="master-audio"
+        src="assets/master_audio.wav"
+        data-start="0"
+        data-duration="287.216"
+        data-track-index="0"
+      ></audio>
+
+      <div id="stage">
+        <div id="shot_0" class="shot-layer"><img src="assets/scenes/s0_title_street.jpg" alt="" class="shot-img" id="img_0" /></div><div id="shot_1" class="shot-layer"><img src="assets/scenes/s0_title_street.jpg" alt="" class="shot-img" id="img_1" /></div><div id="shot_2" class="shot-layer"><img src="assets/scenes/s0_title_street.jpg" alt="" class="shot-img" id="img_2" /></div><div id="shot_3" class="shot-layer"><img src="assets/scenes/s1_alex_walking.jpg" alt="" class="shot-img" id="img_3" /></div><div id="shot_4" class="shot-layer"><img src="assets/scenes/s1_alex_walking.jpg" alt="" class="shot-img" id="img_4" /></div><div id="shot_5" class="shot-layer"><img src="assets/scenes/s1_alex_walking.jpg" alt="" class="shot-img" id="img_5" /></div><div id="shot_6" class="shot-layer"><img src="assets/scenes/s1_alex_phone.jpg" alt="" class="shot-img" id="img_6" /></div><div id="shot_7" class="shot-layer"><img src="assets/scenes/s1_alex_phone.jpg" alt="" class="shot-img" id="img_7" /></div><div id="shot_8" class="shot-layer"><img src="assets/scenes/s1_alex_phone.jpg" alt="" class="shot-img" id="img_8" /></div><div id="shot_9" class="shot-layer"><img src="assets/scenes/s2_hospital_ext.jpg" alt="" class="shot-img" id="img_9" /></div><div id="shot_10" class="shot-layer"><img src="assets/scenes/s2_hospital_window.jpg" alt="" class="shot-img" id="img_10" /></div><div id="shot_11" class="shot-layer"><img src="assets/scenes/s2_hospital_ext.jpg" alt="" class="shot-img" id="img_11" /></div><div id="shot_12" class="shot-layer"><img src="assets/scenes/s2_corridor.jpg" alt="" class="shot-img" id="img_12" /></div><div id="shot_13" class="shot-layer"><img src="assets/scenes/s2_corridor.jpg" alt="" class="shot-img" id="img_13" /></div><div id="shot_14" class="shot-layer"><img src="assets/scenes/s2_corridor.jpg" alt="" class="shot-img" id="img_14" /></div><div id="shot_15" class="shot-layer"><img src="assets/scenes/s2_alex_phone_call.jpg" alt="" class="shot-img" id="img_15" /></div><div id="shot_16" class="shot-layer"><img src="assets/scenes/s2_alex_phone_call.jpg" alt="" class="shot-img" id="img_16" /></div><div id="shot_17" class="shot-layer"><img src="assets/scenes/s2_alex_phone_call.jpg" alt="" class="shot-img" id="img_17" /></div><div id="shot_18" class="shot-layer"><img src="assets/scenes/s2_corridor.jpg" alt="" class="shot-img" id="img_18" /></div><div id="shot_19" class="shot-layer"><img src="assets/scenes/s3_elevator.jpg" alt="" class="shot-img" id="img_19" /></div><div id="shot_20" class="shot-layer"><img src="assets/scenes/s3_elevator.jpg" alt="" class="shot-img" id="img_20" /></div><div id="shot_21" class="shot-layer"><img src="assets/scenes/s3_lab_wide.jpg" alt="" class="shot-img" id="img_21" /></div><div id="shot_22" class="shot-layer"><img src="assets/scenes/s3_lab_monitors.jpg" alt="" class="shot-img" id="img_22" /></div><div id="shot_23" class="shot-layer"><img src="assets/scenes/s3_monitor_closeup.jpg" alt="" class="shot-img" id="img_23" /></div><div id="shot_24" class="shot-layer"><img src="assets/scenes/s3_monitor_closeup.jpg" alt="" class="shot-img" id="img_24" /></div><div id="shot_25" class="shot-layer"><img src="assets/scenes/s3_door_slam.jpg" alt="" class="shot-img" id="img_25" /></div><div id="shot_26" class="shot-layer"><img src="assets/scenes/s3_door_slam.jpg" alt="" class="shot-img" id="img_26" /></div><div id="shot_27" class="shot-layer"><img src="assets/scenes/s4_clone_reveal.jpg" alt="" class="shot-img" id="img_27" /></div><div id="shot_28" class="shot-layer"><img src="assets/scenes/s4_face_to_face.jpg" alt="" class="shot-img" id="img_28" /></div><div id="shot_29" class="shot-layer"><img src="assets/scenes/s4_alex_closeup.jpg" alt="" class="shot-img" id="img_29" /></div><div id="shot_30" class="shot-layer"><img src="assets/scenes/s4_clone_closeup.jpg" alt="" class="shot-img" id="img_30" /></div><div id="shot_31" class="shot-layer"><img src="assets/scenes/s4_alex_closeup.jpg" alt="" class="shot-img" id="img_31" /></div><div id="shot_32" class="shot-layer"><img src="assets/scenes/s4_clone_closeup.jpg" alt="" class="shot-img" id="img_32" /></div><div id="shot_33" class="shot-layer"><img src="assets/scenes/s4_face_to_face.jpg" alt="" class="shot-img" id="img_33" /></div><div id="shot_34" class="shot-layer"><img src="assets/scenes/s4_alex_glitch.jpg" alt="" class="shot-img" id="img_34" /></div><div id="shot_35" class="shot-layer shot-morning"><img src="assets/scenes/s5_spawn_street.jpg" alt="" class="shot-img" id="img_35" /></div><div id="shot_36" class="shot-layer shot-morning"><img src="assets/scenes/s5_spawn_alex.jpg" alt="" class="shot-img" id="img_36" /></div><div id="shot_37" class="shot-layer"><img src="assets/scenes/s5_alex_uneasy.jpg" alt="" class="shot-img" id="img_37" /></div><div id="shot_38" class="shot-layer"><img src="assets/scenes/s5_alex_uneasy.jpg" alt="" class="shot-img" id="img_38" /></div><div id="shot_39" class="shot-layer"><img src="assets/scenes/s5_alex_uneasy.jpg" alt="" class="shot-img" id="img_39" /></div><div id="shot_40" class="shot-layer"><img src="assets/scenes/s5_alex_uneasy.jpg" alt="" class="shot-img" id="img_40" /></div><div id="shot_41" class="shot-layer shot-black"></div>
+      </div>
+
+      <!-- Atmospheric VFX layers -->
+      <div id="fog-layer"></div>
+      <div id="flicker-layer"></div>
+      <div id="scanlines"></div>
+      <div id="glitch-bars">
+        <div class="gbar" style="top:14%;height:18px;background:rgba(0,245,255,0.45);"></div>
+        <div class="gbar" style="top:38%;height:12px;background:rgba(255,30,55,0.58);"></div>
+        <div class="gbar" style="top:61%;height:26px;background:rgba(0,220,255,0.42);"></div>
+        <div class="gbar" style="top:82%;height:14px;background:rgba(255,40,65,0.52);"></div>
+      </div>
+      <div id="vignette-dark"></div>
+      <div id="vignette-red"></div>
+      <div id="flash-red"></div>
+      <div id="flash-white"></div>
+
+      <!-- CRT perspective terminal text mapped onto s3_monitor_closeup.jpg -->
+      <div id="crt-screen">
+        <div class="crt-hdr">SYS.MONITOR // B3-LAB</div>
+        <div class="crt-sep"></div>
+        <div id="crt-l1" class="crt-line">&gt; PLAYER JOINED: Alex</div>
+        <div id="crt-l2" class="crt-line">&gt; LOCATION: Basement</div>
+        <div id="crt-l3" class="crt-line crt-danger">&gt; STATUS: TRAPPED<span class="crt-cursor"></span></div>
+      </div>
+
+      <!-- Top-left Timestamp HUD -->
+      <div id="hud-time">
+        <div id="hud-dot"></div>
+        <span id="hud-time-text">11:47 PM • SERVER: BLOXTOWN_04</span>
+      </div>
+
+      <!-- Roblox Chat Box -->
+      <div id="roblox-chat">
+        <div class="rchat-head">
+          <span>Roblox Chat</span>
+          <span style="opacity:0.6;">/</span>
+        </div>
+        <div class="rchat-body">
+          <div id="chat-c1" class="chat-line"><span class="chat-sender-creep">???</span> : Don't go near the hospital.</div>
+          <div id="chat-c2" class="chat-line"><span class="chat-sender-alex">Alex</span> : Who's even online?</div>
+          <div id="chat-c3" class="chat-line"><span class="chat-sender-danger">???</span> : <span class="chat-msg-danger">I'M NOT A PLAYER.</span></div>
+        </div>
+      </div>
+
+      <!-- Incoming Phone Call UI (Scene 2) -->
+      <div id="phone-ui">
+        <div class="phone-notch"></div>
+        <div class="phone-avatar">?</div>
+        <div id="phone-status" class="phone-status">INCOMING CALL</div>
+        <div class="phone-name">Unknown Caller</div>
+        <div class="phone-num">NO CALLER ID</div>
+        <div class="phone-wave">
+          <div class="pbar" id="pb1"></div>
+          <div class="pbar" id="pb2"></div>
+          <div class="pbar" id="pb3"></div>
+          <div class="pbar" id="pb4"></div>
+          <div class="pbar" id="pb5"></div>
+          <div class="pbar" id="pb6"></div>
+        </div>
+        <div class="phone-btns">
+          <div class="pbtn pbtn-red">✕</div>
+          <div class="pbtn pbtn-green">✆</div>
+        </div>
+      </div>
+
+      <!-- Roblox Player List UI (Scene 5 Twist) -->
+      <div id="player-list">
+        <div class="pl-header">
+          <span>Players</span>
+          <span id="pl-count">1 / 12</span>
+        </div>
+        <div class="pl-row" id="pl-row-1">
+          <div class="pl-left"><div class="pl-dot"></div><span>Alex</span></div>
+          <span class="pl-badge">ONLINE</span>
+        </div>
+        <div class="pl-row" id="pl-row-2">
+          <div class="pl-left"><div class="pl-dot"></div><span>Alex</span></div>
+          <span class="pl-badge pl-badge-red">ONLINE?</span>
+        </div>
+      </div>
+
+      <!-- Final Twist Banner -->
+      <div id="final-chat-banner">
+        <span class="fc-user">Alex:</span>Now it's your turn to stay.
+      </div>
+
+      <!-- Cold Open Title Card -->
+      <div id="title-card">
+        <div class="tc-kicker">11:47 PM • SERVER BLOXTOWN_04</div>
+        <div class="tc-main">THE LAST PLAYER<br />ONLINE</div>
+        <div class="tc-sub">A Roblox Horror Story</div>
+      </div>
+
+      <!-- Chapter Cards -->
+      <div id="chap_2" class="chapter-card"><div class="chap-kicker">SCENE 1</div><div class="chap-title">THE STRANGE MESSAGE</div><div class="chap-line"></div></div><div id="chap_9" class="chapter-card"><div class="chap-kicker">SCENE 2</div><div class="chap-title">THE HOSPITAL</div><div class="chap-line"></div></div><div id="chap_19" class="chapter-card"><div class="chap-kicker">SCENE 3</div><div class="chap-title">THE SECRET BASEMENT</div><div class="chap-line"></div></div><div id="chap_27" class="chapter-card"><div class="chap-kicker">SCENE 4</div><div class="chap-title">THE CLONE</div><div class="chap-line"></div></div><div id="chap_35" class="chapter-card"><div class="chap-kicker">SCENE 5</div><div class="chap-title">THE TWIST</div><div class="chap-line"></div></div>
+
+      <!-- Subtitles -->
+      <div id="sub-layer">
+        <div id="sub_1" class="sub-box"><span class="sub-text spk-narrator-text">Some servers aren&#x27;t meant to be found. And some players... never log out.</span></div><div id="sub_2" class="sub-box"><span class="sub-text spk-narrator-text">11:47 PM. Alex joined what looked like a normal town server.</span></div><div id="sub_3" class="sub-box"><span class="sub-text spk-narrator-text">The houses were dark. The cars sat abandoned. Not a single soul was anywhere in sight.</span></div><div id="sub_4" class="sub-box"><span class="sub-tag spk-alex">ALEX</span><span class="sub-text spk-alex-text">Hello? Anyone here? Weird... usually this server is packed.</span></div><div id="sub_5" class="sub-box"><span class="sub-text spk-narrator-text">Then, right as he turned past the last flickering streetlamp, a chat message flashed on his screen.</span></div><div id="sub_6" class="sub-box"><span class="sub-tag spk-alex">ALEX</span><span class="sub-text spk-alex-text">Wait... don&#x27;t go near the hospital? Somebody is online.</span></div><div id="sub_7" class="sub-box"><span class="sub-tag spk-alex">ALEX</span><span class="sub-text spk-alex-text">Who&#x27;s even online?</span></div><div id="sub_8" class="sub-box"><span class="sub-tag spk-entity">???</span><span class="sub-text spk-entity-text">I&#x27;m not a player.</span></div><div id="sub_9" class="sub-box"><span class="sub-text spk-narrator-text">Every instinct told him to disconnect. Instead, Alex drove straight to the abandoned hospital.</span></div><div id="sub_10" class="sub-box"><span class="sub-text spk-narrator-text">Every window was boarded shut and dead... except one single light glowing on the third floor.</span></div><div id="sub_11" class="sub-box"><span class="sub-tag spk-alex">ALEX</span><span class="sub-text spk-alex-text">Why is that window still on? I have to see what&#x27;s inside.</span></div><div id="sub_12" class="sub-box"><span class="sub-text spk-narrator-text">Inside, the air smelled of rust and damp concrete. Fluorescent lights buzzed overhead, barely fighting back the dark.</span></div><div id="sub_13" class="sub-box"><span class="sub-tag spk-alex">ALEX</span><span class="sub-text spk-alex-text">Hello? Is anyone in here? I can hear machines humming beneath the floor.</span></div><div id="sub_15" class="sub-box"><span class="sub-text spk-narrator-text">His phone lit up the corridor. Unknown caller.</span></div><div id="sub_16" class="sub-box"><span class="sub-tag spk-caller">UNKNOWN CALLER</span><span class="sub-text spk-caller-text">Alex... why did you come back?</span></div><div id="sub_17" class="sub-box"><span class="sub-tag spk-alex">ALEX</span><span class="sub-text spk-alex-text">Who are you? How do you know my name?</span></div><div id="sub_18" class="sub-box"><span class="sub-text spk-narrator-text">The call disconnected. Silence swallowed the entire hallway.</span></div><div id="sub_19" class="sub-box"><span class="sub-text spk-narrator-text">Behind the hospital, half-buried in concrete and vines, Alex discovered a hidden service elevator.</span></div><div id="sub_20" class="sub-box"><span class="sub-tag spk-alex">ALEX</span><span class="sub-text spk-alex-text">This wasn&#x27;t on the map... why is it waiting open?</span></div><div id="sub_21" class="sub-box"><span class="sub-text spk-narrator-text">Deep beneath the hospital lay an underground laboratory, packed wall to wall with humming computers.</span></div><div id="sub_22" class="sub-box"><span class="sub-tag spk-alex">ALEX</span><span class="sub-text spk-alex-text">No way... every single monitor in here is watching me. That&#x27;s my avatar on every screen.</span></div><div id="sub_23" class="sub-box"><span class="sub-text spk-narrator-text">One main terminal flickered to life in front of him.</span></div><div id="sub_24" class="sub-box"><span class="sub-tag spk-alex">ALEX</span><span class="sub-text spk-alex-text">Player joined, Alex. Location, basement. Status... trapped?</span></div><div id="sub_26" class="sub-box"><span class="sub-text spk-narrator-text">The heavy steel basement door slammed shut behind him. He wasn&#x27;t alone down here.</span></div><div id="sub_27" class="sub-box"><span class="sub-text spk-narrator-text">Slowly, Alex turned around. Through the cold blue mist between the servers... a figure stood waiting.</span></div><div id="sub_28" class="sub-box"><span class="sub-text spk-narrator-text">It wore his hoodie. It had his hair. It looked exactly like him.</span></div><div id="sub_29" class="sub-box"><span class="sub-tag spk-alex">ALEX</span><span class="sub-text spk-alex-text">Who are you?!</span></div><div id="sub_30" class="sub-box"><span class="sub-tag spk-clone">CLONE</span><span class="sub-text spk-clone-text">I&#x27;m the first version of you.</span></div><div id="sub_31" class="sub-box"><span class="sub-tag spk-alex">ALEX</span><span class="sub-text spk-alex-text">No... that&#x27;s impossible. This is just a Roblox server!</span></div><div id="sub_32" class="sub-box"><span class="sub-tag spk-clone">CLONE</span><span class="sub-text spk-clone-text">This town is an abandoned server, Alex... where deleted players are trapped forever.</span></div><div id="sub_33" class="sub-box"><span class="sub-tag spk-alex">ALEX</span><span class="sub-text spk-alex-text">Stay back! I&#x27;m leaving this game right now!</span></div><div id="sub_34" class="sub-box"><span class="sub-text spk-narrator-text">He sprinted toward the exit... but the menu was gone. His avatar began tearing apart.</span></div><div id="sub_35" class="sub-box"><span class="sub-text spk-narrator-text">Then... sunlight. Warm morning air. The quiet hum of an ordinary town spawn.</span></div><div id="sub_36" class="sub-box"><span class="sub-tag spk-alex">ALEX</span><span class="sub-text spk-alex-text">Wait... I&#x27;m back at spawn. Everything looks normal. It... it was just a nightmare.</span></div><div id="sub_37" class="sub-box"><span class="sub-text spk-narrator-text">Just to be sure... Alex opened the player list.</span></div><div id="sub_39" class="sub-box"><span class="sub-tag spk-alex">ALEX</span><span class="sub-text spk-alex-text">No... there are two of me online.</span></div>
+      </div>
+
+      <!-- End Card -->
+      <div id="end-card">
+        <div class="ec-title">TO BE CONTINUED...</div>
+        <div class="ec-line"></div>
+        <div class="ec-sub">EPISODE 2 — COMING SOON</div>
+      </div>
+
+      <!-- Letterbox -->
+      <div id="lb-top" class="letterbox"></div>
+      <div id="lb-bot" class="letterbox"></div>
+    </div>
+
+    <script>
+      const BEATS = [{"id": "open_01", "scene": 0, "shot": "s0_title_street.jpg", "speaker": null, "text": "", "pause_before": 0.0, "pause_after": 3.4, "camera": "slow_push", "title_card": true, "sfx": [["boom", 0.3, 0.85], ["wind_gust", 0.0, 0.4], ["heartbeat", 1.8, 0.5]], "start": 0.0, "voice_start": 0.0, "voice_end": 0.0, "voice_dur": 0.0, "end": 3.4, "dur": 3.4}, {"id": "open_02", "scene": 0, "shot": "s0_title_street.jpg", "speaker": "narrator", "text": "Some servers aren't meant to be found. And some players... never log out.", "pause_before": 0.4, "pause_after": 1.8, "camera": "slow_push", "title_card": true, "sfx": [["heartbeat", 0.6, 0.45], ["drone_swell", 2.2, 0.55]], "start": 3.4, "voice_start": 3.8, "voice_end": 10.603, "voice_dur": 6.803, "end": 12.403, "dur": 9.003}, {"id": "s1_01", "scene": 1, "shot": "s0_title_street.jpg", "speaker": "narrator", "text": "11:47 PM. Alex joined what looked like a normal town server.", "pause_before": 0.8, "pause_after": 1.0, "camera": "mystery_pan_right", "chapter": ["SCENE 1", "THE STRANGE MESSAGE"], "timestamp_hud": "11:47 PM • SERVER: BLOXTOWN_04", "sfx": [["ui_chime", 0.1, 0.35], ["footstep_wet", 2.5, 0.28]], "start": 12.403, "voice_start": 13.203, "voice_end": 20.006, "voice_dur": 6.803, "end": 21.006, "dur": 8.603}, {"id": "s1_02", "scene": 1, "shot": "s1_alex_walking.jpg", "speaker": "narrator", "text": "The houses were dark. The cars sat abandoned. Not a single soul was anywhere in sight.", "pause_before": 0.4, "pause_after": 1.2, "camera": "track_push", "timestamp_hud": "11:47 PM • SERVER: BLOXTOWN_04", "sfx": [["footstep_wet", 0.3, 0.32], ["footstep_wet", 1.1, 0.28], ["footstep_wet", 1.9, 0.3], ["footstep_wet", 2.7, 0.25]], "start": 21.006, "voice_start": 21.406, "voice_end": 29.985, "voice_dur": 8.579, "end": 31.185, "dur": 10.179}, {"id": "s1_03", "scene": 1, "shot": "s1_alex_walking.jpg", "speaker": "alex", "text": "Hello? Anyone here? Weird... usually this server is packed.", "pause_before": 0.5, "pause_after": 1.4, "camera": "slow_push", "timestamp_hud": "11:47 PM • SERVER: BLOXTOWN_04", "sfx": [["footstep_wet", 0.1, 0.25], ["wind_gust", 2.0, 0.3]], "start": 31.185, "voice_start": 31.685, "voice_end": 36.197, "voice_dur": 4.512, "end": 37.597, "dur": 6.412}, {"id": "s1_04", "scene": 1, "shot": "s1_alex_walking.jpg", "speaker": "narrator", "text": "Then, right as he turned past the last flickering streetlamp, a chat message flashed on his screen.", "pause_before": 0.3, "pause_after": 1.2, "camera": "zoom_in_tense", "timestamp_hud": "11:48 PM • SERVER: BLOXTOWN_04", "chat_event": {"id": "c1", "sender": "???", "msg": "Don't go near the hospital.", "style": "creep"}, "sfx": [["chat_ping", 4.6, 0.8], ["sub_drop", 4.65, 0.55]], "start": 37.597, "voice_start": 37.897, "voice_end": 45.204, "voice_dur": 7.307, "end": 46.404, "dur": 8.807}, {"id": "s1_05", "scene": 1, "shot": "s1_alex_phone.jpg", "speaker": "alex", "text": "Wait... don't go near the hospital? Somebody is online.", "pause_before": 0.6, "pause_after": 0.8, "camera": "slow_push", "chat_persist": ["c1"], "sfx": [["heartbeat", 0.2, 0.45], ["typing_burst", 3.6, 0.5]], "start": 46.404, "voice_start": 47.004, "voice_end": 50.772, "voice_dur": 3.768, "end": 51.572, "dur": 5.168}, {"id": "s1_06", "scene": 1, "shot": "s1_alex_phone.jpg", "speaker": "alex", "text": "Who's even online?", "pause_before": 0.6, "pause_after": 2.4, "camera": "zoom_in_tense", "chat_persist": ["c1"], "chat_event": {"id": "c2", "sender": "Alex", "msg": "Who's even online?", "style": "alex"}, "sfx": [["chat_ping", 0.05, 0.55], ["heartbeat", 1.8, 0.55], ["heartbeat", 2.7, 0.65]], "start": 51.572, "voice_start": 52.172, "voice_end": 54.044, "voice_dur": 1.872, "end": 56.444, "dur": 4.872}, {"id": "s1_07", "scene": 1, "shot": "s1_alex_phone.jpg", "speaker": "chat_entity", "text": "I'm not a player.", "pause_before": 0.3, "pause_after": 2.2, "camera": "dramatic_zoom", "glitch_pulse": true, "red_edge": true, "chat_persist": ["c1", "c2"], "chat_event": {"id": "c3", "sender": "???", "msg": "I'M NOT A PLAYER.", "style": "danger"}, "sfx": [["stinger", 0.0, 0.9], ["glitch_short", 0.05, 0.7], ["boom", 0.02, 0.85]], "start": 56.444, "voice_start": 56.744, "voice_end": 59.432, "voice_dur": 2.688, "end": 61.632, "dur": 5.188}, {"id": "s2_01", "scene": 2, "shot": "s2_hospital_ext.jpg", "speaker": "narrator", "text": "Every instinct told him to disconnect. Instead, Alex drove straight to the abandoned hospital.", "pause_before": 0.9, "pause_after": 1.1, "camera": "slow_push", "chapter": ["SCENE 2", "THE HOSPITAL"], "timestamp_hud": "11:53 PM • ST. BLOX HOSPITAL", "sfx": [["car_door", 0.4, 0.6], ["wind_gust", 1.5, 0.38]], "start": 61.632, "voice_start": 62.532, "voice_end": 70.319, "voice_dur": 7.787, "end": 71.419, "dur": 9.787}, {"id": "s2_02", "scene": 2, "shot": "s2_hospital_window.jpg", "speaker": "narrator", "text": "Every window was boarded shut and dead... except one single light glowing on the third floor.", "pause_before": 0.3, "pause_after": 1.2, "camera": "zoom_in_tense", "sfx": [["drone_swell", 0.5, 0.55], ["heartbeat", 3.8, 0.55]], "start": 71.419, "voice_start": 71.719, "voice_end": 78.378, "voice_dur": 6.659, "end": 79.578, "dur": 8.159}, {"id": "s2_03", "scene": 2, "shot": "s2_hospital_ext.jpg", "speaker": "alex", "text": "Why is that window still on? I have to see what's inside.", "pause_before": 0.4, "pause_after": 1.4, "camera": "slow_pull_out", "sfx": [["footstep_wet", 3.0, 0.3], ["footstep_wet", 3.7, 0.25]], "start": 79.578, "voice_start": 79.978, "voice_end": 83.53, "voice_dur": 3.552, "end": 84.93, "dur": 5.352}, {"id": "s2_04", "scene": 2, "shot": "s2_corridor.jpg", "speaker": "narrator", "text": "Inside, the air smelled of rust and damp concrete. Fluorescent lights buzzed overhead, barely fighting back the dark.", "pause_before": 0.5, "pause_after": 1.2, "camera": "corridor_creep", "flicker": true, "sfx": [["fluorescent_buzz", 0.0, 0.32], ["footstep_tile", 1.6, 0.34], ["footstep_tile", 2.8, 0.3], ["metal_creak", 4.8, 0.42]], "start": 84.93, "voice_start": 85.43, "voice_end": 94.969, "voice_dur": 9.539, "end": 96.169, "dur": 11.239}, {"id": "s2_05", "scene": 2, "shot": "s2_corridor.jpg", "speaker": "alex", "text": "Hello? Is anyone in here? I can hear machines humming beneath the floor.", "pause_before": 0.4, "pause_after": 1.6, "camera": "zoom_in_tense", "flicker": true, "sfx": [["footstep_tile", 0.2, 0.3], ["fluorescent_buzz", 0.0, 0.25]], "start": 96.169, "voice_start": 96.569, "voice_end": 101.033, "voice_dur": 4.464, "end": 102.633, "dur": 6.464}, {"id": "s2_06", "scene": 2, "shot": "s2_corridor.jpg", "speaker": null, "text": "", "pause_before": 0.1, "pause_after": 2.9, "camera": "shake_subtle", "phone_ring": true, "sfx": [["phone_ring", 0.15, 0.85], ["heartbeat", 1.8, 0.6]], "start": 102.633, "voice_start": 102.733, "voice_end": 102.733, "voice_dur": 0.0, "end": 105.633, "dur": 3.0}, {"id": "s2_07", "scene": 2, "shot": "s2_alex_phone_call.jpg", "speaker": "narrator", "text": "His phone lit up the corridor. Unknown caller.", "pause_before": 0.3, "pause_after": 1.0, "camera": "slow_push", "phone_active": true, "sfx": [["phone_click", 0.05, 0.65], ["phone_static", 0.1, 0.22]], "start": 105.633, "voice_start": 105.933, "voice_end": 110.888, "voice_dur": 4.955, "end": 111.888, "dur": 6.255}, {"id": "s2_08", "scene": 2, "shot": "s2_alex_phone_call.jpg", "speaker": "caller", "text": "Alex... why did you come back?", "pause_before": 0.4, "pause_after": 1.4, "camera": "dramatic_zoom", "phone_active": true, "red_edge": true, "sfx": [["sub_drop", 0.0, 0.65], ["phone_static", 0.0, 0.25], ["heartbeat", 2.1, 0.72]], "start": 111.888, "voice_start": 112.288, "voice_end": 115.772, "voice_dur": 3.484, "end": 117.172, "dur": 5.284}, {"id": "s2_09", "scene": 2, "shot": "s2_alex_phone_call.jpg", "speaker": "alex", "text": "Who are you? How do you know my name?", "pause_before": 0.3, "pause_after": 2.0, "camera": "zoom_in_tense", "phone_active": true, "sfx": [["call_disconnect", 2.8, 0.78], ["boom", 3.5, 0.7]], "start": 117.172, "voice_start": 117.472, "voice_end": 119.872, "voice_dur": 2.4, "end": 121.872, "dur": 4.7}, {"id": "s2_10", "scene": 2, "shot": "s2_corridor.jpg", "speaker": "narrator", "text": "The call disconnected. Silence swallowed the entire hallway.", "pause_before": 0.5, "pause_after": 1.6, "camera": "slow_pull_out", "flicker": true, "sfx": [["metal_creak", 2.2, 0.45]], "start": 121.872, "voice_start": 122.372, "voice_end": 128.191, "voice_dur": 5.819, "end": 129.791, "dur": 7.919}, {"id": "s3_01", "scene": 3, "shot": "s3_elevator.jpg", "speaker": "narrator", "text": "Behind the hospital, half-buried in concrete and vines, Alex discovered a hidden service elevator.", "pause_before": 0.8, "pause_after": 1.2, "camera": "slow_push", "chapter": ["SCENE 3", "THE SECRET BASEMENT"], "timestamp_hud": "11:58 PM • RESTRICTED ACCESS", "sfx": [["elevator_clunk", 4.5, 0.7], ["wind_gust", 0.0, 0.25]], "start": 129.791, "voice_start": 130.591, "voice_end": 138.066, "voice_dur": 7.475, "end": 139.266, "dur": 9.475}, {"id": "s3_02", "scene": 3, "shot": "s3_elevator.jpg", "speaker": "alex", "text": "This wasn't on the map... why is it waiting open?", "pause_before": 0.4, "pause_after": 1.8, "camera": "zoom_in_tense", "sfx": [["elevator_descend", 2.6, 0.72], ["boom", 3.8, 0.5]], "start": 139.266, "voice_start": 139.666, "voice_end": 142.45, "voice_dur": 2.784, "end": 144.25, "dur": 4.984}, {"id": "s3_03", "scene": 3, "shot": "s3_lab_wide.jpg", "speaker": "narrator", "text": "Deep beneath the hospital lay an underground laboratory, packed wall to wall with humming computers.", "pause_before": 0.6, "pause_after": 1.1, "camera": "mystery_pan_left", "sfx": [["server_hum", 0.0, 0.3], ["drone_swell", 2.0, 0.5]], "start": 144.25, "voice_start": 144.85, "voice_end": 151.893, "voice_dur": 7.043, "end": 152.993, "dur": 8.743}, {"id": "s3_04", "scene": 3, "shot": "s3_lab_monitors.jpg", "speaker": "alex", "text": "No way... every single monitor in here is watching me. That's my avatar on every screen.", "pause_before": 0.4, "pause_after": 1.4, "camera": "slow_push", "sfx": [["heartbeat", 1.2, 0.52], ["heartbeat", 2.1, 0.58], ["server_hum", 0.0, 0.25]], "start": 152.993, "voice_start": 153.393, "voice_end": 158.697, "voice_dur": 5.304, "end": 160.097, "dur": 7.104}, {"id": "s3_05", "scene": 3, "shot": "s3_monitor_closeup.jpg", "speaker": "narrator", "text": "One main terminal flickered to life in front of him.", "pause_before": 0.3, "pause_after": 4.2, "camera": "static_hold", "crt_terminal": true, "sfx": [["typing_burst", 2.6, 0.6], ["typing_burst", 3.7, 0.6], ["alarm_beep", 4.9, 0.85], ["stinger", 4.95, 0.85]], "start": 160.097, "voice_start": 160.397, "voice_end": 164.368, "voice_dur": 3.971, "end": 168.568, "dur": 8.471}, {"id": "s3_06", "scene": 3, "shot": "s3_monitor_closeup.jpg", "speaker": "alex", "text": "Player joined, Alex. Location, basement. Status... trapped?", "pause_before": 0.2, "pause_after": 1.0, "camera": "static_hold", "crt_terminal_hold": true, "red_edge": true, "sfx": [["heartbeat", 1.6, 0.68], ["heartbeat", 2.5, 0.74]], "start": 168.568, "voice_start": 168.768, "voice_end": 174.384, "voice_dur": 5.616, "end": 175.384, "dur": 6.816}, {"id": "s3_07", "scene": 3, "shot": "s3_door_slam.jpg", "speaker": null, "text": "", "pause_before": 0.0, "pause_after": 2.6, "camera": "impact_shake", "flash_red": true, "red_edge": true, "sfx": [["door_slam", 0.05, 1.0], ["boom", 0.08, 0.95], ["alarm_beep", 1.2, 0.55]], "start": 175.384, "voice_start": 175.384, "voice_end": 175.384, "voice_dur": 0.0, "end": 177.984, "dur": 2.6}, {"id": "s3_08", "scene": 3, "shot": "s3_door_slam.jpg", "speaker": "narrator", "text": "The heavy steel basement door slammed shut behind him. He wasn't alone down here.", "pause_before": 0.2, "pause_after": 1.6, "camera": "zoom_in_tense", "red_edge": true, "sfx": [["riser", 1.5, 0.65], ["heartbeat", 0.6, 0.68]], "start": 177.984, "voice_start": 178.184, "voice_end": 185.203, "voice_dur": 7.019, "end": 186.803, "dur": 8.819}, {"id": "s4_01", "scene": 4, "shot": "s4_clone_reveal.jpg", "speaker": "narrator", "text": "Slowly, Alex turned around. Through the cold blue mist between the servers... a figure stood waiting.", "pause_before": 0.7, "pause_after": 1.5, "camera": "slow_push", "chapter": ["SCENE 4", "THE CLONE"], "timestamp_hud": "11:59 PM • SECTOR B3", "sfx": [["riser", 1.2, 0.75], ["heartbeat", 3.5, 0.72], ["boom", 5.2, 0.8]], "start": 186.803, "voice_start": 187.503, "voice_end": 196.01, "voice_dur": 8.507, "end": 197.51, "dur": 10.707}, {"id": "s4_02", "scene": 4, "shot": "s4_face_to_face.jpg", "speaker": "narrator", "text": "It wore his hoodie. It had his hair. It looked exactly like him.", "pause_before": 0.3, "pause_after": 1.1, "camera": "slow_push", "sfx": [["sub_drop", 0.2, 0.62], ["heartbeat", 2.0, 0.65]], "start": 197.51, "voice_start": 197.81, "voice_end": 204.709, "voice_dur": 6.899, "end": 205.809, "dur": 8.299}, {"id": "s4_03", "scene": 4, "shot": "s4_alex_closeup.jpg", "speaker": "alex", "text": "Who are you?!", "pause_before": 0.2, "pause_after": 1.0, "camera": "dramatic_zoom", "sfx": [["heartbeat", 0.5, 0.72]], "start": 205.809, "voice_start": 206.009, "voice_end": 207.881, "voice_dur": 1.872, "end": 208.881, "dur": 3.072}, {"id": "s4_04", "scene": 4, "shot": "s4_clone_closeup.jpg", "speaker": "clone", "text": "I'm the first version of you.", "pause_before": 0.3, "pause_after": 1.5, "camera": "dramatic_zoom", "red_edge": true, "sfx": [["stinger", 0.0, 0.85], ["glitch_short", 0.05, 0.5]], "start": 208.881, "voice_start": 209.181, "voice_end": 212.465, "voice_dur": 3.284, "end": 213.965, "dur": 5.084}, {"id": "s4_05", "scene": 4, "shot": "s4_alex_closeup.jpg", "speaker": "alex", "text": "No... that's impossible. This is just a Roblox server!", "pause_before": 0.3, "pause_after": 0.9, "camera": "slow_push", "sfx": [["heartbeat", 1.2, 0.65]], "start": 213.965, "voice_start": 214.265, "voice_end": 218.777, "voice_dur": 4.512, "end": 219.677, "dur": 5.712}, {"id": "s4_06", "scene": 4, "shot": "s4_clone_closeup.jpg", "speaker": "clone", "text": "This town is an abandoned server, Alex... where deleted players are trapped forever.", "pause_before": 0.4, "pause_after": 1.4, "camera": "zoom_in_tense", "sfx": [["drone_swell", 0.2, 0.65], ["sub_drop", 4.1, 0.68]], "start": 219.677, "voice_start": 220.077, "voice_end": 227.744, "voice_dur": 7.667, "end": 229.144, "dur": 9.467}, {"id": "s4_07", "scene": 4, "shot": "s4_face_to_face.jpg", "speaker": "alex", "text": "Stay back! I'm leaving this game right now!", "pause_before": 0.2, "pause_after": 0.7, "camera": "dutch_shake", "sfx": [["footstep_tile", 0.8, 0.45], ["footstep_tile", 1.2, 0.45], ["riser", 0.6, 0.85]], "start": 229.144, "voice_start": 229.344, "voice_end": 232.224, "voice_dur": 2.88, "end": 232.924, "dur": 3.78}, {"id": "s4_08", "scene": 4, "shot": "s4_alex_glitch.jpg", "speaker": "narrator", "text": "He sprinted toward the exit... but the menu was gone. His avatar began tearing apart.", "pause_before": 0.1, "pause_after": 1.8, "camera": "glitch_violent", "glitch_heavy": true, "red_edge": true, "sfx": [["glitch_long", 0.0, 0.95], ["stinger", 2.6, 0.9], ["boom", 4.4, 0.95]], "start": 232.924, "voice_start": 233.024, "voice_end": 240.595, "voice_dur": 7.571, "end": 242.395, "dur": 9.471}, {"id": "s5_01", "scene": 5, "shot": "s5_spawn_street.jpg", "speaker": "narrator", "text": "Then... sunlight. Warm morning air. The quiet hum of an ordinary town spawn.", "pause_before": 1.0, "pause_after": 1.2, "camera": "slow_pull_out", "chapter": ["SCENE 5", "THE TWIST"], "timestamp_hud": "07:12 AM • TOWN SPAWN", "morning_mode": true, "sfx": [["morning_chime", 0.2, 0.5]], "start": 242.395, "voice_start": 243.395, "voice_end": 251.734, "voice_dur": 8.339, "end": 252.934, "dur": 10.539}, {"id": "s5_02", "scene": 5, "shot": "s5_spawn_alex.jpg", "speaker": "alex", "text": "Wait... I'm back at spawn. Everything looks normal. It... it was just a nightmare.", "pause_before": 0.4, "pause_after": 1.6, "camera": "slow_push", "morning_mode": true, "sfx": [], "start": 252.934, "voice_start": 253.334, "voice_end": 259.094, "voice_dur": 5.76, "end": 260.694, "dur": 7.76}, {"id": "s5_03", "scene": 5, "shot": "s5_alex_uneasy.jpg", "speaker": "narrator", "text": "Just to be sure... Alex opened the player list.", "pause_before": 0.5, "pause_after": 1.3, "camera": "slow_push", "player_list_stage": 1, "sfx": [["ui_chime", 1.8, 0.55], ["drone_swell", 2.2, 0.65]], "start": 260.694, "voice_start": 261.194, "voice_end": 266.197, "voice_dur": 5.003, "end": 267.497, "dur": 6.803}, {"id": "s5_04", "scene": 5, "shot": "s5_alex_uneasy.jpg", "speaker": null, "text": "", "pause_before": 0.1, "pause_after": 3.0, "camera": "dramatic_zoom", "player_list_stage": 2, "red_edge": true, "glitch_pulse": true, "sfx": [["stinger", 0.1, 0.95], ["boom", 0.12, 0.95], ["heartbeat", 1.4, 0.78], ["heartbeat", 2.2, 0.85]], "start": 267.497, "voice_start": 267.597, "voice_end": 267.597, "voice_dur": 0.0, "end": 270.597, "dur": 3.1}, {"id": "s5_05", "scene": 5, "shot": "s5_alex_uneasy.jpg", "speaker": "alex_whisper", "text": "No... there are two of me online.", "pause_before": 0.1, "pause_after": 1.2, "camera": "dramatic_zoom", "player_list_stage": 2, "red_edge": true, "sfx": [["heartbeat", 0.3, 0.8]], "start": 270.597, "voice_start": 270.697, "voice_end": 274.054, "voice_dur": 3.357, "end": 275.254, "dur": 4.657}, {"id": "s5_06", "scene": 5, "shot": "s5_alex_uneasy.jpg", "speaker": "chat_entity", "text": "Now it's your turn to stay.", "pause_before": 0.2, "pause_after": 1.9, "camera": "glitch_violent", "player_list_stage": 2, "red_edge": true, "glitch_heavy": true, "chat_event": {"id": "c_final", "sender": "Alex", "msg": "Now it's your turn to stay.", "style": "danger"}, "sfx": [["chat_ping", 0.0, 0.9], ["glitch_long", 0.15, 0.98], ["boom", 2.0, 1.0]], "start": 275.254, "voice_start": 275.454, "voice_end": 278.816, "voice_dur": 3.362, "end": 280.716, "dur": 5.462}, {"id": "end_card", "scene": 6, "shot": "BLACK", "speaker": null, "text": "", "pause_before": 0.3, "pause_after": 6.2, "camera": "static_hold", "end_card": true, "sfx": [["tick", 1.2, 0.45], ["tick", 2.2, 0.45], ["tick", 3.2, 0.45], ["tick", 4.2, 0.4], ["boom", 0.05, 0.7]], "start": 280.716, "voice_start": 281.016, "voice_end": 281.016, "voice_dur": 0.0, "end": 287.216, "dur": 6.5}];
+      const D = 287.216;
+      const tl = gsap.timeline({ paused: true });
+
+      // Ambient drifting fog across entire video
+      tl.fromTo("#fog-layer", { x: -26, y: 0 }, { x: 26, y: -12, duration: D * 0.5, ease: "sine.inOut" }, 0);
+      tl.to("#fog-layer", { x: -18, y: 6, duration: D * 0.5, ease: "sine.inOut" }, D * 0.5);
+
+      // Subtle blinking HUD recording dot
+      for (let t = 0; t < D; t += 1.4) {
+        tl.to("#hud-dot", { opacity: 0.25, duration: 0.5, ease: "sine.inOut" }, t);
+        tl.to("#hud-dot", { opacity: 1.0, duration: 0.5, ease: "sine.inOut" }, t + 0.7);
+      }
+
+      // Track HUD text updates via deterministic visibility swaps (100% seek-safe)
+      // HUD states mapped cleanly by scene transitions
+      const hudText = document.getElementById("hud-time-text");
+      const phoneStatus = document.getElementById("phone-status");
+      const plCount = document.getElementById("pl-count");
+
+      // Note: HyperFrames scrubs sequentially; also attach onUpdate sync for arbitrary random seeks
+      const HUD_MARKS = BEATS.filter(b => b.timestamp_hud).map(b => [b.start, b.timestamp_hud]);
+      const PHONE_MARKS = [];
+      const PL_MARKS = [];
+      BEATS.forEach(b => {
+        if (b.phone_ring) PHONE_MARKS.push([b.start, "INCOMING CALL"]);
+        if (b.phone_active) PHONE_MARKS.push([b.start, "CONNECTED • REC"]);
+        if (b.player_list_stage === 1) PL_MARKS.push([b.start, "1 / 12"]);
+        if (b.player_list_stage === 2) PL_MARKS.push([b.start + 0.1, "2 / 12"]);
+      });
+      function syncLabels(t) {
+        let ht = HUD_MARKS.length ? HUD_MARKS[0][1] : "";
+        for (const [mt, val] of HUD_MARKS) if (t >= mt) ht = val;
+        if (hudText.textContent !== ht) hudText.textContent = ht;
+        let ps = "INCOMING CALL";
+        for (const [mt, val] of PHONE_MARKS) if (t >= mt) ps = val;
+        if (phoneStatus.textContent !== ps) phoneStatus.textContent = ps;
+        let pc = "1 / 12";
+        for (const [mt, val] of PL_MARKS) if (t >= mt) pc = val;
+        if (plCount.textContent !== pc) plCount.textContent = pc;
+      }
+      tl.eventCallback("onUpdate", () => syncLabels(tl.time()));
+
+      BEATS.forEach((b, i) => {
+        const shotEl = "#shot_" + i;
+        const imgEl = "#img_" + i;
+        const t0 = b.start;
+        const t1 = b.end;
+        const dur = Math.max(0.4, b.dur);
+        const fade = b.scene === 6 ? 0.12 : 0.45;
+
+        // 1. Show shot with smooth crossfade
+        if (i === 0) {
+          tl.set(shotEl, { opacity: 1 }, 0);
+        } else {
+          tl.fromTo(shotEl, { opacity: 0 }, { opacity: 1, duration: fade, ease: "power1.inOut", immediateRender: false }, t0);
+        }
+        // Keep previous shot underneath during fade, hide right after
+        if (i < BEATS.length - 1) {
+          tl.set(shotEl, { opacity: 0 }, t1 + 0.5);
+        }
+
+        // 2. Smooth cinematic camera motion
+        if (b.shot !== "BLACK") {
+          const cam = b.camera || "slow_push";
+          if (cam === "slow_push") {
+            tl.fromTo(imgEl, { scale: 1.00, x: 0, y: 0, rotation: 0 }, { scale: 1.08, x: -6, y: -4, duration: dur + 0.5, ease: "sine.inOut", immediateRender: false }, t0);
+          } else if (cam === "slow_pull_out") {
+            tl.fromTo(imgEl, { scale: 1.11, x: 8, y: 0 }, { scale: 1.01, x: -4, y: 2, duration: dur + 0.5, ease: "sine.inOut", immediateRender: false }, t0);
+          } else if (cam === "mystery_pan_right") {
+            tl.fromTo(imgEl, { scale: 1.08, x: -24, y: 0 }, { scale: 1.08, x: 24, y: 0, duration: dur + 0.5, ease: "sine.inOut", immediateRender: false }, t0);
+          } else if (cam === "mystery_pan_left") {
+            tl.fromTo(imgEl, { scale: 1.09, x: 26, y: -4 }, { scale: 1.09, x: -26, y: 4, duration: dur + 0.5, ease: "sine.inOut", immediateRender: false }, t0);
+          } else if (cam === "track_push") {
+            tl.fromTo(imgEl, { scale: 1.02, y: 8 }, { scale: 1.12, y: -8, duration: dur + 0.5, ease: "power1.inOut", immediateRender: false }, t0);
+          } else if (cam === "corridor_creep") {
+            tl.fromTo(imgEl, { scale: 1.01, y: 0 }, { scale: 1.15, y: -6, duration: dur + 0.5, ease: "sine.in", immediateRender: false }, t0);
+          } else if (cam === "zoom_in_tense") {
+            tl.fromTo(imgEl, { scale: 1.03, x: 0 }, { scale: 1.16, x: 0, duration: dur + 0.4, ease: "power1.in", immediateRender: false }, t0);
+          } else if (cam === "dramatic_zoom") {
+            tl.fromTo(imgEl, { scale: 1.02, rotation: 0 }, { scale: 1.24, rotation: -0.6, duration: Math.min(2.2, dur), ease: "power3.out", immediateRender: false }, t0);
+          } else if (cam === "impact_shake") {
+            tl.set(imgEl, { scale: 1.12 }, t0);
+            for (let k = 0; k < 14; k++) {
+              const mag = (14 - k) * 1.4;
+              const dx = (k % 2 === 0 ? 1 : -1) * mag;
+              const dy = (k % 3 === 0 ? -1 : 1) * mag * 0.65;
+              tl.to(imgEl, { x: dx, y: dy, duration: 0.045, ease: "none" }, t0 + k * 0.045);
+            }
+            tl.to(imgEl, { x: 0, y: 0, scale: 1.05, duration: 0.6, ease: "power2.out" }, t0 + 0.68);
+          } else if (cam === "shake_subtle") {
+            tl.set(imgEl, { scale: 1.06 }, t0);
+            for (let k = 0; k < 12; k++) {
+              tl.to(imgEl, { x: (k % 2 ? 4 : -4), y: (k % 3 ? 2 : -2), duration: 0.08, ease: "none" }, t0 + 0.2 + k * 0.08);
+            }
+            tl.to(imgEl, { x: 0, y: 0, duration: 0.3 }, t0 + 1.2);
+          } else if (cam === "dutch_shake") {
+            tl.fromTo(imgEl, { scale: 1.08, rotation: -2.2 }, { scale: 1.15, rotation: 1.8, duration: dur, ease: "power2.inOut", immediateRender: false }, t0);
+          } else if (cam === "glitch_violent") {
+            tl.set(imgEl, { scale: 1.08 }, t0);
+            const steps = Math.min(28, Math.floor(dur / 0.14));
+            for (let k = 0; k < steps; k++) {
+              const sx = (Math.sin(k * 7.3) * 16);
+              const sy = (Math.cos(k * 5.1) * 7);
+              const rt = (Math.sin(k * 3.7) * 1.4);
+              tl.to(imgEl, { x: sx, y: sy, rotation: rt, scale: 1.08 + (k % 4 === 0 ? 0.08 : 0.0), duration: 0.08, ease: "none" }, t0 + k * 0.14);
+            }
+          } else if (cam === "static_hold") {
+            tl.set(imgEl, { scale: 1.0, x: 0, y: 0, rotation: 0 }, t0);
+          }
+        }
+
+        // 3. Cold open title card
+        if (b.title_card && i === 0) {
+          tl.fromTo("#title-card", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1.0, duration: 1.1, ease: "power2.out" }, t0 + 0.3);
+        }
+        if (b.title_card && i === 1) {
+          tl.to("#title-card", { opacity: 0, scale: 1.06, duration: 0.9, ease: "power2.in" }, t1 - 1.1);
+        }
+
+        // 4. Chapter card (brief crisp fade)
+        if (b.chapter) {
+          const cEl = "#chap_" + i;
+          tl.fromTo(cEl, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power2.out", immediateRender: false }, t0);
+          tl.to(cEl, { opacity: 0, duration: 0.55, ease: "power2.in" }, t0 + 2.35);
+        }
+
+        // 5. Timestamp HUD
+        if (b.timestamp_hud) {
+          tl.set("#hud-time", { opacity: 1 }, t0);
+        }
+        if (b.scene === 6) {
+          tl.set("#hud-time", { opacity: 0 }, t0);
+        }
+
+        // 6. Flickering fluorescent lights (Scene 2 corridor)
+        if (b.flicker) {
+          const marks = [0.6, 1.4, 2.7, 3.6, 4.9];
+          marks.forEach((m) => {
+            if (m < dur - 0.3) {
+              tl.to("#flicker-layer", { opacity: 0.42, duration: 0.05 }, t0 + m);
+              tl.to("#flicker-layer", { opacity: 0.0, duration: 0.08 }, t0 + m + 0.07);
+              tl.to("#flicker-layer", { opacity: 0.28, duration: 0.04 }, t0 + m + 0.16);
+              tl.to("#flicker-layer", { opacity: 0.0, duration: 0.10 }, t0 + m + 0.22);
+            }
+          });
+        }
+
+        // 7. Red horror edge pulse & flash
+        if (b.red_edge) {
+          tl.fromTo("#vignette-red", { opacity: 0 }, { opacity: 0.85, duration: 0.5, ease: "power2.out", immediateRender: false }, t0);
+          tl.to("#vignette-red", { opacity: 0.35, duration: 0.8, ease: "sine.inOut" }, t0 + Math.min(1.4, dur * 0.5));
+          tl.to("#vignette-red", { opacity: 0, duration: 0.4 }, t1);
+        }
+        if (b.flash_red) {
+          tl.fromTo("#flash-red", { opacity: 0.9 }, { opacity: 0, duration: 0.65, ease: "power2.out", immediateRender: false }, t0 + 0.04);
+        }
+
+        // 8. Glitch pulse / heavy tearing bars
+        if (b.glitch_pulse) {
+          tl.set("#glitch-bars", { opacity: 0.85 }, t0);
+          tl.to("#glitch-bars", { x: -20, duration: 0.06 }, t0 + 0.04);
+          tl.to("#glitch-bars", { x: 24, duration: 0.06 }, t0 + 0.10);
+          tl.to("#glitch-bars", { x: -12, duration: 0.06 }, t0 + 0.16);
+          tl.set("#glitch-bars", { opacity: 0, x: 0 }, t0 + 0.28);
+        }
+        if (b.glitch_heavy) {
+          const count = Math.min(16, Math.floor(dur / 0.22));
+          for (let g = 0; g < count; g++) {
+            const gt = t0 + g * 0.22;
+            tl.set("#glitch-bars", { opacity: (g % 2 === 0 ? 0.9 : 0.35), x: (g % 3 === 0 ? 22 : -18) }, gt);
+          }
+          tl.set("#glitch-bars", { opacity: 0, x: 0 }, t1 - 0.1);
+        }
+
+        // 9. Roblox Chat Box events (Scene 1)
+        if (b.chat_event && b.chat_event.id !== "c_final") {
+          const cid = "#chat-" + b.chat_event.id;
+          const delay = b.chat_event.id === "c1" ? 4.55 : 0.05;
+          tl.set("#roblox-chat", { opacity: 1 }, t0 + delay);
+          tl.fromTo(cid, { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.28, ease: "power2.out", immediateRender: false }, t0 + delay);
+        }
+        if (b.id === "s1_07") {
+          tl.to("#roblox-chat", { opacity: 0, duration: 0.45 }, t1 - 0.1);
+        }
+
+        // 10. Incoming Phone Call UI (Scene 2)
+        if (b.phone_ring) {
+          tl.fromTo("#phone-ui", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "back.out(1.4)", immediateRender: false }, t0 + 0.1);
+          for (let k = 0; k < 12; k++) {
+            tl.to("#phone-ui", { rotation: (k % 2 ? 3.5 : -3.5), duration: 0.09 }, t0 + 0.45 + k * 0.09);
+          }
+          tl.to("#phone-ui", { rotation: 0, duration: 0.2 }, t0 + 1.6);
+        }
+        if (b.phone_active) {
+          tl.set("#phone-ui", { opacity: 1, rotation: 0 }, t0);
+          ["#pb1","#pb2","#pb3","#pb4","#pb5","#pb6"].forEach((pb, bi) => {
+            const h1 = 10 + (bi % 3) * 8;
+            tl.to(pb, { height: h1 + 8, duration: 0.22, ease: "sine.inOut", repeat: Math.max(1, Math.floor(dur / 0.44)), yoyo: true }, t0 + bi * 0.06);
+          });
+        }
+        if (b.id === "s2_09") {
+          tl.to("#phone-ui", { opacity: 0, y: 20, duration: 0.4 }, t1 - 0.2);
+        }
+
+        // 11. CRT Perspective Terminal (Scene 3)
+        if (b.crt_terminal) {
+          tl.set("#crt-screen", { opacity: 1 }, t0 + 0.2);
+          tl.fromTo("#crt-l1", { opacity: 0 }, { opacity: 1, duration: 0.18, immediateRender: false }, t0 + 2.65);
+          tl.fromTo("#crt-l2", { opacity: 0 }, { opacity: 1, duration: 0.18, immediateRender: false }, t0 + 3.75);
+          tl.fromTo("#crt-l3", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1.0, duration: 0.16, immediateRender: false }, t0 + 4.92);
+        }
+        if (b.crt_terminal_hold) {
+          tl.set(["#crt-screen", "#crt-l1", "#crt-l2", "#crt-l3"], { opacity: 1 }, t0);
+          tl.to("#crt-screen", { opacity: 0, duration: 0.2 }, t1);
+        }
+
+        // 12. Roblox Player List Twist (Scene 5)
+        if (b.player_list_stage === 1) {
+          tl.fromTo("#player-list", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, t0 + 1.8);
+        }
+        if (b.player_list_stage === 2) {
+          tl.set("#player-list", { opacity: 1, x: 0 }, t0);
+          tl.fromTo("#pl-row-2", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, t0 + 0.1);
+        }
+
+        // 13. Final twist chat banner
+        if (b.chat_event && b.chat_event.id === "c_final") {
+          tl.fromTo("#final-chat-banner", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1.0, duration: 0.22, ease: "back.out(1.6)", immediateRender: false }, t0 + 0.05);
+          tl.to("#final-chat-banner", { opacity: 0, duration: 0.18 }, t1 - 0.15);
+          tl.to("#player-list", { opacity: 0, duration: 0.15 }, t1 - 0.15);
+        }
+
+        // 14. Subtitles synced to exact Edge TTS voice timestamps
+        if (b.text && b.speaker && b.voice_dur > 0 && b.id !== "s5_06") {
+          const sEl = "#sub_" + i;
+          tl.fromTo(sEl, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, b.voice_start);
+          tl.to(sEl, { opacity: 0, y: -4, duration: 0.20, ease: "power1.in" }, Math.min(t1 - 0.05, b.voice_end + 0.35));
+        }
+
+        // 15. End card: TO BE CONTINUED...
+        if (b.end_card) {
+          tl.fromTo("#end-card", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, t0);
+          tl.fromTo(".ec-title", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1.0, duration: 1.4, ease: "power2.out", immediateRender: false }, t0 + 0.55);
+          tl.fromTo([".ec-line", ".ec-sub"], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 1.0, ease: "power2.out", immediateRender: false }, t0 + 1.8);
+          tl.to("#end-card", { opacity: 0, duration: 1.1, ease: "power1.in" }, t1 - 1.2);
+        }
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

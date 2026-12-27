@@ -1,0 +1,1379 @@
+{
+  "title": "THE LAST PLAYER ONLINE",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "duration": 287.216,
+  "scene_spans": {
+    "0": [
+      0.0,
+      12.403
+    ],
+    "1": [
+      12.403,
+      61.632
+    ],
+    "2": [
+      61.632,
+      129.791
+    ],
+    "3": [
+      129.791,
+      186.803
+    ],
+    "4": [
+      186.803,
+      242.395
+    ],
+    "5": [
+      242.395,
+      280.716
+    ],
+    "6": [
+      280.716,
+      287.216
+    ]
+  },
+  "beats": [
+    {
+      "id": "open_01",
+      "scene": 0,
+      "shot": "s0_title_street.jpg",
+      "speaker": null,
+      "text": "",
+      "pause_before": 0.0,
+      "pause_after": 3.4,
+      "camera": "slow_push",
+      "title_card": true,
+      "sfx": [
+        [
+          "boom",
+          0.3,
+          0.85
+        ],
+        [
+          "wind_gust",
+          0.0,
+          0.4
+        ],
+        [
+          "heartbeat",
+          1.8,
+          0.5
+        ]
+      ],
+      "start": 0.0,
+      "voice_start": 0.0,
+      "voice_end": 0.0,
+      "voice_dur": 0.0,
+      "end": 3.4,
+      "dur": 3.4
+    },
+    {
+      "id": "open_02",
+      "scene": 0,
+      "shot": "s0_title_street.jpg",
+      "speaker": "narrator",
+      "text": "Some servers aren't meant to be found. And some players... never log out.",
+      "pause_before": 0.4,
+      "pause_after": 1.8,
+      "camera": "slow_push",
+      "title_card": true,
+      "sfx": [
+        [
+          "heartbeat",
+          0.6,
+          0.45
+        ],
+        [
+          "drone_swell",
+          2.2,
+          0.55
+        ]
+      ],
+      "start": 3.4,
+      "voice_start": 3.8,
+      "voice_end": 10.603,
+      "voice_dur": 6.803,
+      "end": 12.403,
+      "dur": 9.003
+    },
+    {
+      "id": "s1_01",
+      "scene": 1,
+      "shot": "s0_title_street.jpg",
+      "speaker": "narrator",
+      "text": "11:47 PM. Alex joined what looked like a normal town server.",
+      "pause_before": 0.8,
+      "pause_after": 1.0,
+      "camera": "mystery_pan_right",
+      "chapter": [
+        "SCENE 1",
+        "THE STRANGE MESSAGE"
+      ],
+      "timestamp_hud": "11:47 PM \u2022 SERVER: BLOXTOWN_04",
+      "sfx": [
+        [
+          "ui_chime",
+          0.1,
+          0.35
+        ],
+        [
+          "footstep_wet",
+          2.5,
+          0.28
+        ]
+      ],
+      "start": 12.403,
+      "voice_start": 13.203,
+      "voice_end": 20.006,
+      "voice_dur": 6.803,
+      "end": 21.006,
+      "dur": 8.603
+    },
+    {
+      "id": "s1_02",
+      "scene": 1,
+      "shot": "s1_alex_walking.jpg",
+      "speaker": "narrator",
+      "text": "The houses were dark. The cars sat abandoned. Not a single soul was anywhere in sight.",
+      "pause_before": 0.4,
+      "pause_after": 1.2,
+      "camera": "track_push",
+      "timestamp_hud": "11:47 PM \u2022 SERVER: BLOXTOWN_04",
+      "sfx": [
+        [
+          "footstep_wet",
+          0.3,
+          0.32
+        ],
+        [
+          "footstep_wet",
+          1.1,
+          0.28
+        ],
+        [
+          "footstep_wet",
+          1.9,
+          0.3
+        ],
+        [
+          "footstep_wet",
+          2.7,
+          0.25
+        ]
+      ],
+      "start": 21.006,
+      "voice_start": 21.406,
+      "voice_end": 29.985,
+      "voice_dur": 8.579,
+      "end": 31.185,
+      "dur": 10.179
+    },
+    {
+      "id": "s1_03",
+      "scene": 1,
+      "shot": "s1_alex_walking.jpg",
+      "speaker": "alex",
+      "text": "Hello? Anyone here? Weird... usually this server is packed.",
+      "pause_before": 0.5,
+      "pause_after": 1.4,
+      "camera": "slow_push",
+      "timestamp_hud": "11:47 PM \u2022 SERVER: BLOXTOWN_04",
+      "sfx": [
+        [
+          "footstep_wet",
+          0.1,
+          0.25
+        ],
+        [
+          "wind_gust",
+          2.0,
+          0.3
+        ]
+      ],
+      "start": 31.185,
+      "voice_start": 31.685,
+      "voice_end": 36.197,
+      "voice_dur": 4.512,
+      "end": 37.597,
+      "dur": 6.412
+    },
+    {
+      "id": "s1_04",
+      "scene": 1,
+      "shot": "s1_alex_walking.jpg",
+      "speaker": "narrator",
+      "text": "Then, right as he turned past the last flickering streetlamp, a chat message flashed on his screen.",
+      "pause_before": 0.3,
+      "pause_after": 1.2,
+      "camera": "zoom_in_tense",
+      "timestamp_hud": "11:48 PM \u2022 SERVER: BLOXTOWN_04",
+      "chat_event": {
+        "id": "c1",
+        "sender": "???",
+        "msg": "Don't go near the hospital.",
+        "style": "creep"
+      },
+      "sfx": [
+        [
+          "chat_ping",
+          4.6,
+          0.8
+        ],
+        [
+          "sub_drop",
+          4.65,
+          0.55
+        ]
+      ],
+      "start": 37.597,
+      "voice_start": 37.897,
+      "voice_end": 45.204,
+      "voice_dur": 7.307,
+      "end": 46.404,
+      "dur": 8.807
+    },
+    {
+      "id": "s1_05",
+      "scene": 1,
+      "shot": "s1_alex_phone.jpg",
+      "speaker": "alex",
+      "text": "Wait... don't go near the hospital? Somebody is online.",
+      "pause_before": 0.6,
+      "pause_after": 0.8,
+      "camera": "slow_push",
+      "chat_persist": [
+        "c1"
+      ],
+      "sfx": [
+        [
+          "heartbeat",
+          0.2,
+          0.45
+        ],
+        [
+          "typing_burst",
+          3.6,
+          0.5
+        ]
+      ],
+      "start": 46.404,
+      "voice_start": 47.004,
+      "voice_end": 50.772,
+      "voice_dur": 3.768,
+      "end": 51.572,
+      "dur": 5.168
+    },
+    {
+      "id": "s1_06",
+      "scene": 1,
+      "shot": "s1_alex_phone.jpg",
+      "speaker": "alex",
+      "text": "Who's even online?",
+      "pause_before": 0.6,
+      "pause_after": 2.4,
+      "camera": "zoom_in_tense",
+      "chat_persist": [
+        "c1"
+      ],
+      "chat_event": {
+        "id": "c2",
+        "sender": "Alex",
+        "msg": "Who's even online?",
+        "style": "alex"
+      },
+      "sfx": [
+        [
+          "chat_ping",
+          0.05,
+          0.55
+        ],
+        [
+          "heartbeat",
+          1.8,
+          0.55
+        ],
+        [
+          "heartbeat",
+          2.7,
+          0.65
+        ]
+      ],
+      "start": 51.572,
+      "voice_start": 52.172,
+      "voice_end": 54.044,
+      "voice_dur": 1.872,
+      "end": 56.444,
+      "dur": 4.872
+    },
+    {
+      "id": "s1_07",
+      "scene": 1,
+      "shot": "s1_alex_phone.jpg",
+      "speaker": "chat_entity",
+      "text": "I'm not a player.",
+      "pause_before": 0.3,
+      "pause_after": 2.2,
+      "camera": "dramatic_zoom",
+      "glitch_pulse": true,
+      "red_edge": true,
+      "chat_persist": [
+        "c1",
+        "c2"
+      ],
+      "chat_event": {
+        "id": "c3",
+        "sender": "???",
+        "msg": "I'M NOT A PLAYER.",
+        "style": "danger"
+      },
+      "sfx": [
+        [
+          "stinger",
+          0.0,
+          0.9
+        ],
+        [
+          "glitch_short",
+          0.05,
+          0.7
+        ],
+        [
+          "boom",
+          0.02,
+          0.85
+        ]
+      ],
+      "start": 56.444,
+      "voice_start": 56.744,
+      "voice_end": 59.432,
+      "voice_dur": 2.688,
+      "end": 61.632,
+      "dur": 5.188
+    },
+    {
+      "id": "s2_01",
+      "scene": 2,
+      "shot": "s2_hospital_ext.jpg",
+      "speaker": "narrator",
+      "text": "Every instinct told him to disconnect. Instead, Alex drove straight to the abandoned hospital.",
+      "pause_before": 0.9,
+      "pause_after": 1.1,
+      "camera": "slow_push",
+      "chapter": [
+        "SCENE 2",
+        "THE HOSPITAL"
+      ],
+      "timestamp_hud": "11:53 PM \u2022 ST. BLOX HOSPITAL",
+      "sfx": [
+        [
+          "car_door",
+          0.4,
+          0.6
+        ],
+        [
+          "wind_gust",
+          1.5,
+          0.38
+        ]
+      ],
+      "start": 61.632,
+      "voice_start": 62.532,
+      "voice_end": 70.319,
+      "voice_dur": 7.787,
+      "end": 71.419,
+      "dur": 9.787
+    },
+    {
+      "id": "s2_02",
+      "scene": 2,
+      "shot": "s2_hospital_window.jpg",
+      "speaker": "narrator",
+      "text": "Every window was boarded shut and dead... except one single light glowing on the third floor.",
+      "pause_before": 0.3,
+      "pause_after": 1.2,
+      "camera": "zoom_in_tense",
+      "sfx": [
+        [
+          "drone_swell",
+          0.5,
+          0.55
+        ],
+        [
+          "heartbeat",
+          3.8,
+          0.55
+        ]
+      ],
+      "start": 71.419,
+      "voice_start": 71.719,
+      "voice_end": 78.378,
+      "voice_dur": 6.659,
+      "end": 79.578,
+      "dur": 8.159
+    },
+    {
+      "id": "s2_03",
+      "scene": 2,
+      "shot": "s2_hospital_ext.jpg",
+      "speaker": "alex",
+      "text": "Why is that window still on? I have to see what's inside.",
+      "pause_before": 0.4,
+      "pause_after": 1.4,
+      "camera": "slow_pull_out",
+      "sfx": [
+        [
+          "footstep_wet",
+          3.0,
+          0.3
+        ],
+        [
+          "footstep_wet",
+          3.7,
+          0.25
+        ]
+      ],
+      "start": 79.578,
+      "voice_start": 79.978,
+      "voice_end": 83.53,
+      "voice_dur": 3.552,
+      "end": 84.93,
+      "dur": 5.352
+    },
+    {
+      "id": "s2_04",
+      "scene": 2,
+      "shot": "s2_corridor.jpg",
+      "speaker": "narrator",
+      "text": "Inside, the air smelled of rust and damp concrete. Fluorescent lights buzzed overhead, barely fighting back the dark.",
+      "pause_before": 0.5,
+      "pause_after": 1.2,
+      "camera": "corridor_creep",
+      "flicker": true,
+      "sfx": [
+        [
+          "fluorescent_buzz",
+          0.0,
+          0.32
+        ],
+        [
+          "footstep_tile",
+          1.6,
+          0.34
+        ],
+        [
+          "footstep_tile",
+          2.8,
+          0.3
+        ],
+        [
+          "metal_creak",
+          4.8,
+          0.42
+        ]
+      ],
+      "start": 84.93,
+      "voice_start": 85.43,
+      "voice_end": 94.969,
+      "voice_dur": 9.539,
+      "end": 96.169,
+      "dur": 11.239
+    },
+    {
+      "id": "s2_05",
+      "scene": 2,
+      "shot": "s2_corridor.jpg",
+      "speaker": "alex",
+      "text": "Hello? Is anyone in here? I can hear machines humming beneath the floor.",
+      "pause_before": 0.4,
+      "pause_after": 1.6,
+      "camera": "zoom_in_tense",
+      "flicker": true,
+      "sfx": [
+        [
+          "footstep_tile",
+          0.2,
+          0.3
+        ],
+        [
+          "fluorescent_buzz",
+          0.0,
+          0.25
+        ]
+      ],
+      "start": 96.169,
+      "voice_start": 96.569,
+      "voice_end": 101.033,
+      "voice_dur": 4.464,
+      "end": 102.633,
+      "dur": 6.464
+    },
+    {
+      "id": "s2_06",
+      "scene": 2,
+      "shot": "s2_corridor.jpg",
+      "speaker": null,
+      "text": "",
+      "pause_before": 0.1,
+      "pause_after": 2.9,
+      "camera": "shake_subtle",
+      "phone_ring": true,
+      "sfx": [
+        [
+          "phone_ring",
+          0.15,
+          0.85
+        ],
+        [
+          "heartbeat",
+          1.8,
+          0.6
+        ]
+      ],
+      "start": 102.633,
+      "voice_start": 102.733,
+      "voice_end": 102.733,
+      "voice_dur": 0.0,
+      "end": 105.633,
+      "dur": 3.0
+    },
+    {
+      "id": "s2_07",
+      "scene": 2,
+      "shot": "s2_alex_phone_call.jpg",
+      "speaker": "narrator",
+      "text": "His phone lit up the corridor. Unknown caller.",
+      "pause_before": 0.3,
+      "pause_after": 1.0,
+      "camera": "slow_push",
+      "phone_active": true,
+      "sfx": [
+        [
+          "phone_click",
+          0.05,
+          0.65
+        ],
+        [
+          "phone_static",
+          0.1,
+          0.22
+        ]
+      ],
+      "start": 105.633,
+      "voice_start": 105.933,
+      "voice_end": 110.888,
+      "voice_dur": 4.955,
+      "end": 111.888,
+      "dur": 6.255
+    },
+    {
+      "id": "s2_08",
+      "scene": 2,
+      "shot": "s2_alex_phone_call.jpg",
+      "speaker": "caller",
+      "text": "Alex... why did you come back?",
+      "pause_before": 0.4,
+      "pause_after": 1.4,
+      "camera": "dramatic_zoom",
+      "phone_active": true,
+      "red_edge": true,
+      "sfx": [
+        [
+          "sub_drop",
+          0.0,
+          0.65
+        ],
+        [
+          "phone_static",
+          0.0,
+          0.25
+        ],
+        [
+          "heartbeat",
+          2.1,
+          0.72
+        ]
+      ],
+      "start": 111.888,
+      "voice_start": 112.288,
+      "voice_end": 115.772,
+      "voice_dur": 3.484,
+      "end": 117.172,
+      "dur": 5.284
+    },
+    {
+      "id": "s2_09",
+      "scene": 2,
+      "shot": "s2_alex_phone_call.jpg",
+      "speaker": "alex",
+      "text": "Who are you? How do you know my name?",
+      "pause_before": 0.3,
+      "pause_after": 2.0,
+      "camera": "zoom_in_tense",
+      "phone_active": true,
+      "sfx": [
+        [
+          "call_disconnect",
+          2.8,
+          0.78
+        ],
+        [
+          "boom",
+          3.5,
+          0.7
+        ]
+      ],
+      "start": 117.172,
+      "voice_start": 117.472,
+      "voice_end": 119.872,
+      "voice_dur": 2.4,
+      "end": 121.872,
+      "dur": 4.7
+    },
+    {
+      "id": "s2_10",
+      "scene": 2,
+      "shot": "s2_corridor.jpg",
+      "speaker": "narrator",
+      "text": "The call disconnected. Silence swallowed the entire hallway.",
+      "pause_before": 0.5,
+      "pause_after": 1.6,
+      "camera": "slow_pull_out",
+      "flicker": true,
+      "sfx": [
+        [
+          "metal_creak",
+          2.2,
+          0.45
+        ]
+      ],
+      "start": 121.872,
+      "voice_start": 122.372,
+      "voice_end": 128.191,
+      "voice_dur": 5.819,
+      "end": 129.791,
+      "dur": 7.919
+    },
+    {
+      "id": "s3_01",
+      "scene": 3,
+      "shot": "s3_elevator.jpg",
+      "speaker": "narrator",
+      "text": "Behind the hospital, half-buried in concrete and vines, Alex discovered a hidden service elevator.",
+      "pause_before": 0.8,
+      "pause_after": 1.2,
+      "camera": "slow_push",
+      "chapter": [
+        "SCENE 3",
+        "THE SECRET BASEMENT"
+      ],
+      "timestamp_hud": "11:58 PM \u2022 RESTRICTED ACCESS",
+      "sfx": [
+        [
+          "elevator_clunk",
+          4.5,
+          0.7
+        ],
+        [
+          "wind_gust",
+          0.0,
+          0.25
+        ]
+      ],
+      "start": 129.791,
+      "voice_start": 130.591,
+      "voice_end": 138.066,
+      "voice_dur": 7.475,
+      "end": 139.266,
+      "dur": 9.475
+    },
+    {
+      "id": "s3_02",
+      "scene": 3,
+      "shot": "s3_elevator.jpg",
+      "speaker": "alex",
+      "text": "This wasn't on the map... why is it waiting open?",
+      "pause_before": 0.4,
+      "pause_after": 1.8,
+      "camera": "zoom_in_tense",
+      "sfx": [
+        [
+          "elevator_descend",
+          2.6,
+          0.72
+        ],
+        [
+          "boom",
+          3.8,
+          0.5
+        ]
+      ],
+      "start": 139.266,
+      "voice_start": 139.666,
+      "voice_end": 142.45,
+      "voice_dur": 2.784,
+      "end": 144.25,
+      "dur": 4.984
+    },
+    {
+      "id": "s3_03",
+      "scene": 3,
+      "shot": "s3_lab_wide.jpg",
+      "speaker": "narrator",
+      "text": "Deep beneath the hospital lay an underground laboratory, packed wall to wall with humming computers.",
+      "pause_before": 0.6,
+      "pause_after": 1.1,
+      "camera": "mystery_pan_left",
+      "sfx": [
+        [
+          "server_hum",
+          0.0,
+          0.3
+        ],
+        [
+          "drone_swell",
+          2.0,
+          0.5
+        ]
+      ],
+      "start": 144.25,
+      "voice_start": 144.85,
+      "voice_end": 151.893,
+      "voice_dur": 7.043,
+      "end": 152.993,
+      "dur": 8.743
+    },
+    {
+      "id": "s3_04",
+      "scene": 3,
+      "shot": "s3_lab_monitors.jpg",
+      "speaker": "alex",
+      "text": "No way... every single monitor in here is watching me. That's my avatar on every screen.",
+      "pause_before": 0.4,
+      "pause_after": 1.4,
+      "camera": "slow_push",
+      "sfx": [
+        [
+          "heartbeat",
+          1.2,
+          0.52
+        ],
+        [
+          "heartbeat",
+          2.1,
+          0.58
+        ],
+        [
+          "server_hum",
+          0.0,
+          0.25
+        ]
+      ],
+      "start": 152.993,
+      "voice_start": 153.393,
+      "voice_end": 158.697,
+      "voice_dur": 5.304,
+      "end": 160.097,
+      "dur": 7.104
+    },
+    {
+      "id": "s3_05",
+      "scene": 3,
+      "shot": "s3_monitor_closeup.jpg",
+      "speaker": "narrator",
+      "text": "One main terminal flickered to life in front of him.",
+      "pause_before": 0.3,
+      "pause_after": 4.2,
+      "camera": "static_hold",
+      "crt_terminal": true,
+      "sfx": [
+        [
+          "typing_burst",
+          2.6,
+          0.6
+        ],
+        [
+          "typing_burst",
+          3.7,
+          0.6
+        ],
+        [
+          "alarm_beep",
+          4.9,
+          0.85
+        ],
+        [
+          "stinger",
+          4.95,
+          0.85
+        ]
+      ],
+      "start": 160.097,
+      "voice_start": 160.397,
+      "voice_end": 164.368,
+      "voice_dur": 3.971,
+      "end": 168.568,
+      "dur": 8.471
+    },
+    {
+      "id": "s3_06",
+      "scene": 3,
+      "shot": "s3_monitor_closeup.jpg",
+      "speaker": "alex",
+      "text": "Player joined, Alex. Location, basement. Status... trapped?",
+      "pause_before": 0.2,
+      "pause_after": 1.0,
+      "camera": "static_hold",
+      "crt_terminal_hold": true,
+      "red_edge": true,
+      "sfx": [
+        [
+          "heartbeat",
+          1.6,
+          0.68
+        ],
+        [
+          "heartbeat",
+          2.5,
+          0.74
+        ]
+      ],
+      "start": 168.568,
+      "voice_start": 168.768,
+      "voice_end": 174.384,
+      "voice_dur": 5.616,
+      "end": 175.384,
+      "dur": 6.816
+    },
+    {
+      "id": "s3_07",
+      "scene": 3,
+      "shot": "s3_door_slam.jpg",
+      "speaker": null,
+      "text": "",
+      "pause_before": 0.0,
+      "pause_after": 2.6,
+      "camera": "impact_shake",
+      "flash_red": true,
+      "red_edge": true,
+      "sfx": [
+        [
+          "door_slam",
+          0.05,
+          1.0
+        ],
+        [
+          "boom",
+          0.08,
+          0.95
+        ],
+        [
+          "alarm_beep",
+          1.2,
+          0.55
+        ]
+      ],
+      "start": 175.384,
+      "voice_start": 175.384,
+      "voice_end": 175.384,
+      "voice_dur": 0.0,
+      "end": 177.984,
+      "dur": 2.6
+    },
+    {
+      "id": "s3_08",
+      "scene": 3,
+      "shot": "s3_door_slam.jpg",
+      "speaker": "narrator",
+      "text": "The heavy steel basement door slammed shut behind him. He wasn't alone down here.",
+      "pause_before": 0.2,
+      "pause_after": 1.6,
+      "camera": "zoom_in_tense",
+      "red_edge": true,
+      "sfx": [
+        [
+          "riser",
+          1.5,
+          0.65
+        ],
+        [
+          "heartbeat",
+          0.6,
+          0.68
+        ]
+      ],
+      "start": 177.984,
+      "voice_start": 178.184,
+      "voice_end": 185.203,
+      "voice_dur": 7.019,
+      "end": 186.803,
+      "dur": 8.819
+    },
+    {
+      "id": "s4_01",
+      "scene": 4,
+      "shot": "s4_clone_reveal.jpg",
+      "speaker": "narrator",
+      "text": "Slowly, Alex turned around. Through the cold blue mist between the servers... a figure stood waiting.",
+      "pause_before": 0.7,
+      "pause_after": 1.5,
+      "camera": "slow_push",
+      "chapter": [
+        "SCENE 4",
+        "THE CLONE"
+      ],
+      "timestamp_hud": "11:59 PM \u2022 SECTOR B3",
+      "sfx": [
+        [
+          "riser",
+          1.2,
+          0.75
+        ],
+        [
+          "heartbeat",
+          3.5,
+          0.72
+        ],
+        [
+          "boom",
+          5.2,
+          0.8
+        ]
+      ],
+      "start": 186.803,
+      "voice_start": 187.503,
+      "voice_end": 196.01,
+      "voice_dur": 8.507,
+      "end": 197.51,
+      "dur": 10.707
+    },
+    {
+      "id": "s4_02",
+      "scene": 4,
+      "shot": "s4_face_to_face.jpg",
+      "speaker": "narrator",
+      "text": "It wore his hoodie. It had his hair. It looked exactly like him.",
+      "pause_before": 0.3,
+      "pause_after": 1.1,
+      "camera": "slow_push",
+      "sfx": [
+        [
+          "sub_drop",
+          0.2,
+          0.62
+        ],
+        [
+          "heartbeat",
+          2.0,
+          0.65
+        ]
+      ],
+      "start": 197.51,
+      "voice_start": 197.81,
+      "voice_end": 204.709,
+      "voice_dur": 6.899,
+      "end": 205.809,
+      "dur": 8.299
+    },
+    {
+      "id": "s4_03",
+      "scene": 4,
+      "shot": "s4_alex_closeup.jpg",
+      "speaker": "alex",
+      "text": "Who are you?!",
+      "pause_before": 0.2,
+      "pause_after": 1.0,
+      "camera": "dramatic_zoom",
+      "sfx": [
+        [
+          "heartbeat",
+          0.5,
+          0.72
+        ]
+      ],
+      "start": 205.809,
+      "voice_start": 206.009,
+      "voice_end": 207.881,
+      "voice_dur": 1.872,
+      "end": 208.881,
+      "dur": 3.072
+    },
+    {
+      "id": "s4_04",
+      "scene": 4,
+      "shot": "s4_clone_closeup.jpg",
+      "speaker": "clone",
+      "text": "I'm the first version of you.",
+      "pause_before": 0.3,
+      "pause_after": 1.5,
+      "camera": "dramatic_zoom",
+      "red_edge": true,
+      "sfx": [
+        [
+          "stinger",
+          0.0,
+          0.85
+        ],
+        [
+          "glitch_short",
+          0.05,
+          0.5
+        ]
+      ],
+      "start": 208.881,
+      "voice_start": 209.181,
+      "voice_end": 212.465,
+      "voice_dur": 3.284,
+      "end": 213.965,
+      "dur": 5.084
+    },
+    {
+      "id": "s4_05",
+      "scene": 4,
+      "shot": "s4_alex_closeup.jpg",
+      "speaker": "alex",
+      "text": "No... that's impossible. This is just a Roblox server!",
+      "pause_before": 0.3,
+      "pause_after": 0.9,
+      "camera": "slow_push",
+      "sfx": [
+        [
+          "heartbeat",
+          1.2,
+          0.65
+        ]
+      ],
+      "start": 213.965,
+      "voice_start": 214.265,
+      "voice_end": 218.777,
+      "voice_dur": 4.512,
+      "end": 219.677,
+      "dur": 5.712
+    },
+    {
+      "id": "s4_06",
+      "scene": 4,
+      "shot": "s4_clone_closeup.jpg",
+      "speaker": "clone",
+      "text": "This town is an abandoned server, Alex... where deleted players are trapped forever.",
+      "pause_before": 0.4,
+      "pause_after": 1.4,
+      "camera": "zoom_in_tense",
+      "sfx": [
+        [
+          "drone_swell",
+          0.2,
+          0.65
+        ],
+        [
+          "sub_drop",
+          4.1,
+          0.68
+        ]
+      ],
+      "start": 219.677,
+      "voice_start": 220.077,
+      "voice_end": 227.744,
+      "voice_dur": 7.667,
+      "end": 229.144,
+      "dur": 9.467
+    },
+    {
+      "id": "s4_07",
+      "scene": 4,
+      "shot": "s4_face_to_face.jpg",
+      "speaker": "alex",
+      "text": "Stay back! I'm leaving this game right now!",
+      "pause_before": 0.2,
+      "pause_after": 0.7,
+      "camera": "dutch_shake",
+      "sfx": [
+        [
+          "footstep_tile",
+          0.8,
+          0.45
+        ],
+        [
+          "footstep_tile",
+          1.2,
+          0.45
+        ],
+        [
+          "riser",
+          0.6,
+          0.85
+        ]
+      ],
+      "start": 229.144,
+      "voice_start": 229.344,
+      "voice_end": 232.224,
+      "voice_dur": 2.88,
+      "end": 232.924,
+      "dur": 3.78
+    },
+    {
+      "id": "s4_08",
+      "scene": 4,
+      "shot": "s4_alex_glitch.jpg",
+      "speaker": "narrator",
+      "text": "He sprinted toward the exit... but the menu was gone. His avatar began tearing apart.",
+      "pause_before": 0.1,
+      "pause_after": 1.8,
+      "camera": "glitch_violent",
+      "glitch_heavy": true,
+      "red_edge": true,
+      "sfx": [
+        [
+          "glitch_long",
+          0.0,
+          0.95
+        ],
+        [
+          "stinger",
+          2.6,
+          0.9
+        ],
+        [
+          "boom",
+          4.4,
+          0.95
+        ]
+      ],
+      "start": 232.924,
+      "voice_start": 233.024,
+      "voice_end": 240.595,
+      "voice_dur": 7.571,
+      "end": 242.395,
+      "dur": 9.471
+    },
+    {
+      "id": "s5_01",
+      "scene": 5,
+      "shot": "s5_spawn_street.jpg",
+      "speaker": "narrator",
+      "text": "Then... sunlight. Warm morning air. The quiet hum of an ordinary town spawn.",
+      "pause_before": 1.0,
+      "pause_after": 1.2,
+      "camera": "slow_pull_out",
+      "chapter": [
+        "SCENE 5",
+        "THE TWIST"
+      ],
+      "timestamp_hud": "07:12 AM \u2022 TOWN SPAWN",
+      "morning_mode": true,
+      "sfx": [
+        [
+          "morning_chime",
+          0.2,
+          0.5
+        ]
+      ],
+      "start": 242.395,
+      "voice_start": 243.395,
+      "voice_end": 251.734,
+      "voice_dur": 8.339,
+      "end": 252.934,
+      "dur": 10.539
+    },
+    {
+      "id": "s5_02",
+      "scene": 5,
+      "shot": "s5_spawn_alex.jpg",
+      "speaker": "alex",
+      "text": "Wait... I'm back at spawn. Everything looks normal. It... it was just a nightmare.",
+      "pause_before": 0.4,
+      "pause_after": 1.6,
+      "camera": "slow_push",
+      "morning_mode": true,
+      "sfx": [],
+      "start": 252.934,
+      "voice_start": 253.334,
+      "voice_end": 259.094,
+      "voice_dur": 5.76,
+      "end": 260.694,
+      "dur": 7.76
+    },
+    {
+      "id": "s5_03",
+      "scene": 5,
+      "shot": "s5_alex_uneasy.jpg",
+      "speaker": "narrator",
+      "text": "Just to be sure... Alex opened the player list.",
+      "pause_before": 0.5,
+      "pause_after": 1.3,
+      "camera": "slow_push",
+      "player_list_stage": 1,
+      "sfx": [
+        [
+          "ui_chime",
+          1.8,
+          0.55
+        ],
+        [
+          "drone_swell",
+          2.2,
+          0.65
+        ]
+      ],
+      "start": 260.694,
+      "voice_start": 261.194,
+      "voice_end": 266.197,
+      "voice_dur": 5.003,
+      "end": 267.497,
+      "dur": 6.803
+    },
+    {
+      "id": "s5_04",
+      "scene": 5,
+      "shot": "s5_alex_uneasy.jpg",
+      "speaker": null,
+      "text": "",
+      "pause_before": 0.1,
+      "pause_after": 3.0,
+      "camera": "dramatic_zoom",
+      "player_list_stage": 2,
+      "red_edge": true,
+      "glitch_pulse": true,
+      "sfx": [
+        [
+          "stinger",
+          0.1,
+          0.95
+        ],
+        [
+          "boom",
+          0.12,
+          0.95
+        ],
+        [
+          "heartbeat",
+          1.4,
+          0.78
+        ],
+        [
+          "heartbeat",
+          2.2,
+          0.85
+        ]
+      ],
+      "start": 267.497,
+      "voice_start": 267.597,
+      "voice_end": 267.597,
+      "voice_dur": 0.0,
+      "end": 270.597,
+      "dur": 3.1
+    },
+    {
+      "id": "s5_05",
+      "scene": 5,
+      "shot": "s5_alex_uneasy.jpg",
+      "speaker": "alex_whisper",
+      "text": "No... there are two of me online.",
+      "pause_before": 0.1,
+      "pause_after": 1.2,
+      "camera": "dramatic_zoom",
+      "player_list_stage": 2,
+      "red_edge": true,
+      "sfx": [
+        [
+          "heartbeat",
+          0.3,
+          0.8
+        ]
+      ],
+      "start": 270.597,
+      "voice_start": 270.697,
+      "voice_end": 274.054,
+      "voice_dur": 3.357,
+      "end": 275.254,
+      "dur": 4.657
+    },
+    {
+      "id": "s5_06",
+      "scene": 5,
+      "shot": "s5_alex_uneasy.jpg",
+      "speaker": "chat_entity",
+      "text": "Now it's your turn to stay.",
+      "pause_before": 0.2,
+      "pause_after": 1.9,
+      "camera": "glitch_violent",
+      "player_list_stage": 2,
+      "red_edge": true,
+      "glitch_heavy": true,
+      "chat_event": {
+        "id": "c_final",
+        "sender": "Alex",
+        "msg": "Now it's your turn to stay.",
+        "style": "danger"
+      },
+      "sfx": [
+        [
+          "chat_ping",
+          0.0,
+          0.9
+        ],
+        [
+          "glitch_long",
+          0.15,
+          0.98
+        ],
+        [
+          "boom",
+          2.0,
+          1.0
+        ]
+      ],
+      "start": 275.254,
+      "voice_start": 275.454,
+      "voice_end": 278.816,
+      "voice_dur": 3.362,
+      "end": 280.716,
+      "dur": 5.462
+    },
+    {
+      "id": "end_card",
+      "scene": 6,
+      "shot": "BLACK",
+      "speaker": null,
+      "text": "",
+      "pause_before": 0.3,
+      "pause_after": 6.2,
+      "camera": "static_hold",
+      "end_card": true,
+      "sfx": [
+        [
+          "tick",
+          1.2,
+          0.45
+        ],
+        [
+          "tick",
+          2.2,
+          0.45
+        ],
+        [
+          "tick",
+          3.2,
+          0.45
+        ],
+        [
+          "tick",
+          4.2,
+          0.4
+        ],
+        [
+          "boom",
+          0.05,
+          0.7
+        ]
+      ],
+      "start": 280.716,
+      "voice_start": 281.016,
+      "voice_end": 281.016,
+      "voice_dur": 0.0,
+      "end": 287.216,
+      "dur": 6.5
+    }
+  ]
+}

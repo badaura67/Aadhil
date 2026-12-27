@@ -20,3 +20,9 @@ output/
 *.tmp
 *.log
 .DS_Store
+
+# Reproducible / duplicated build caches for The Last Player Online
+last_player_online/assets/audio/
+last_player_online/composition/assets/
+last_player_online/qa_snaps/
+last_player_online/qa_snaps_check/
